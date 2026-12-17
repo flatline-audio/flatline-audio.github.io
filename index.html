@@ -36,6 +36,7 @@
       font-family: var(--font-ui);
       -webkit-font-smoothing: antialiased;
       line-height: 1.55;
+      overflow-x: hidden;
     }
 
     a { color: inherit; text-decoration: none; }
@@ -225,12 +226,23 @@
       display: flex;
       align-items: center;
       gap: 6px;
+      min-width: 0;
     }
 
-    .demo-dots span {
+    .mac-dot {
       width: 10px;
       height: 10px;
       border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .demo-title {
+      margin-left: 6px;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .demo-tabs {
@@ -404,6 +416,19 @@
       flex-wrap: wrap;
       gap: 12px;
     }
+
+    @media (max-width: 760px) {
+      .nav-text-link { display: none; }
+      .hero { padding: 44px 0 28px; }
+      .hero p { font-size: 14.5px; }
+      .hero-badge { font-size: 11px; padding: 5px 12px; }
+      .demo-bar { padding: 10px 12px; }
+      .demo-title { font-size: 11.5px; }
+      .demo-graph { padding: 12px 10px 8px; }
+      .container { padding: 0 16px; }
+      section { padding: 40px 0; }
+      .section-title { font-size: 22px; }
+    }
   </style>
 </head>
 <body>
@@ -414,10 +439,10 @@
         <span>FlatLine Reference</span>
       </a>
       <div class="nav-links">
-        <a href="#features">Features</a>
-        <a href="#install">Install</a>
-        <a href="#releases">Releases</a>
-        <a href="https://github.com/flatline-audio/flatline-reference" target="_blank" rel="noopener">GitHub</a>
+        <a class="nav-text-link" href="#features">Features</a>
+        <a class="nav-text-link" href="#install">Install</a>
+        <a class="nav-text-link" href="#releases">Releases</a>
+        <a class="nav-text-link" href="https://github.com/flatline-audio/flatline-reference" target="_blank" rel="noopener">GitHub</a>
         <a id="nav-dl-btn" href="https://github.com/flatline-audio/flatline-reference/releases/download/v1.0.0/FlatLine-Reference-v1.0.0.pkg" class="btn btn-primary btn-sm">Download .pkg</a>
       </div>
     </div>
@@ -452,10 +477,10 @@
       <div class="demo-card">
         <div class="demo-bar">
           <div class="demo-dots">
-            <span style="background:#ff5f56"></span>
-            <span style="background:#ffbd2e"></span>
-            <span style="background:#27c93f"></span>
-            <span id="demo-title" style="margin-left:8px; font-weight:600; color:var(--text);">Shure SE215 → Flat Reference (0 dB)</span>
+            <span class="mac-dot" style="background:#ff5f56"></span>
+            <span class="mac-dot" style="background:#ffbd2e"></span>
+            <span class="mac-dot" style="background:#27c93f"></span>
+            <span id="demo-title" class="demo-title">Shure SE215 → Flat Reference (0 dB)</span>
           </div>
           <div class="demo-tabs">
             <button class="demo-pill active" data-mode="flat">SE215 → Flat</button>
@@ -525,7 +550,7 @@
         <div class="card">
           <div class="step-num mono">macOS</div>
           <h3>1-Click .pkg Installer (macOS 14.2+)</h3>
-          <p>Download <strong>FlatLine-Reference-v1.0.0.pkg</strong> and open it *(right-click → Open if Gatekeeper prompts)*. Then switch to <strong>System macOS → Direct Tap</strong>, pick your headphones/DAC, and click <strong>Start DSP</strong>.</p>
+          <p>Download <strong>FlatLine-Reference-v1.0.0.pkg</strong> and open it <em>(right-click → Open if Gatekeeper prompts)</em>. Then switch to <strong>System macOS → Direct Tap</strong>, pick your headphones/DAC, and click <strong>Start DSP</strong>.</p>
         </div>
         <div class="card">
           <div class="step-num mono">WIN</div>
