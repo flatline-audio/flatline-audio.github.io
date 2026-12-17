@@ -214,6 +214,89 @@
       color: var(--muted);
     }
 
+    .hero-install-tip {
+      margin-top: 8px;
+      font-size: 12.5px;
+      color: var(--secondary);
+    }
+
+    .hero-install-tip a {
+      color: var(--text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      opacity: 0.9;
+    }
+
+    .hero-install-tip a:hover {
+      opacity: 1;
+    }
+
+    .install-callout {
+      margin-top: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+
+    .install-callout-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .install-callout-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .install-callout-badge {
+      font-size: 11px;
+      color: var(--muted);
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--elevated);
+    }
+
+    .install-ol {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+
+    .install-ol li {
+      font-size: 13px;
+      color: var(--secondary);
+      line-height: 1.55;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+
+    .install-ol li strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .install-step-tag {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
     /* Interactive Demo Card */
     .demo-card {
       margin: 34px auto 0;
@@ -487,6 +570,9 @@
         </a>
       </div>
       <div class="hero-meta mono">Works with USB DACs, Bluetooth IEMs &amp; Studio Interfaces · macOS 14.2+ &amp; Windows 10/11</div>
+      <div class="hero-install-tip">
+        First time installing on macOS? <a href="#install">See the 3-step Gatekeeper install guide ↓</a>
+      </div>
 
       <!-- Interactive Preview Widget -->
       <div class="demo-card">
@@ -522,7 +608,7 @@
             <span class="legend-item"><span class="swatch" style="background:var(--cal)"></span>AutoEq Correction</span>
             <span class="legend-item"><span class="swatch" style="background:var(--accent)"></span>Calibrated Result</span>
           </div>
-          <span class="mono">64-bit SOS · Auto-Loud + Brickwall Limiter</span>
+          <span class="mono">64-bit Uncompressed · Vicanek 2× Analog &amp; Linear Phase</span>
         </div>
       </div>
     </header>
@@ -561,11 +647,33 @@
     <section id="install">
       <h2 class="section-title">Install on macOS &amp; Windows</h2>
       <p class="section-sub">Saved presets and AutoEq caches persist safely across updates.</p>
-      <div class="steps">
+
+      <div class="install-callout">
+        <div class="install-callout-head">
+          <span class="install-callout-title">First-Time macOS Install Guide (3 Quick Steps)</span>
+          <span class="install-callout-badge mono">Free Indie Build · Unsigned .pkg</span>
+        </div>
+        <ol class="install-ol">
+          <li>
+            <div class="install-step-tag mono">Step 1 · Download &amp; Open</div>
+            <div>Click <strong>Download for macOS (.pkg)</strong> above and double-click the downloaded file. Because this free indie release isn't Apple-notarized yet, macOS Gatekeeper will show a notice — click <strong>Done</strong>.</div>
+          </li>
+          <li>
+            <div class="install-step-tag mono">Step 2 · Allow in Privacy &amp; Security</div>
+            <div>Open <strong>System Settings → Privacy &amp; Security</strong>, scroll down to the Security section, and click <strong>Open Anyway</strong> next to <code>FlatLine-Reference.pkg</code>. Follow the installer to add it to <strong>Applications</strong>.</div>
+          </li>
+          <li>
+            <div class="install-step-tag mono">Step 3 · Launch &amp; Start DSP</div>
+            <div>Open <strong>FlatLine Reference</strong> from Applications, switch to <strong>System macOS → Direct Tap</strong>, select your headphones or DAC, and click <strong>Start DSP</strong> <em>(allow System Audio Recording once if macOS asks)</em>.</div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="steps" style="margin-top: 16px;">
         <div class="card">
           <div class="step-num mono">macOS</div>
           <h3>1-Click .pkg Installer (macOS 14.2+)</h3>
-          <p>Download <strong>FlatLine-Reference-v1.0.0.pkg</strong> and open it <em>(right-click → Open if Gatekeeper prompts)</em>. Then switch to <strong>System macOS → Direct Tap</strong>, pick your headphones/DAC, and click <strong>Start DSP</strong>.</p>
+          <p>Installs directly into <strong>/Applications/FlatLine Reference.app</strong> with zero virtual audio drivers required. Future updates install cleanly over older versions without touching your saved presets.</p>
         </div>
         <div class="card">
           <div class="step-num mono">WIN</div>
@@ -575,7 +683,7 @@
         <div class="card">
           <div class="step-num mono">PRO</div>
           <h3>EqualizerAPO &amp; Hardware Export</h3>
-          <p>Use <strong>⚙ → Export ParametricEQ (.txt)</strong> anytime to load your exact flattened + simulated + Pro-Q curve into EqualizerAPO on Windows, Peace EQ, Qudelix-5K, or Roon.</p>
+          <p>Use <strong>⚙ Settings → General &amp; Data → Export ParametricEQ (.txt)</strong> anytime to load your exact flattened + simulated + Pro-Q curve into EqualizerAPO on Windows, Peace EQ, Qudelix-5K, or Roon.</p>
         </div>
       </div>
     </section>
