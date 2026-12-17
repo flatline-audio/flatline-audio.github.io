@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FlatLine Reference — Studio Headphone Calibration & Pro-Q EQ for macOS</title>
-  <meta name="description" content="Flatten any headphone or IEM with 8,850+ AutoEq profiles, simulate other headphones, and shape with unlimited Pro-Q parametric EQ — natively on macOS with zero virtual drivers." />
+  <title>FlatLine Reference — Studio Headphone Calibration & Pro-Q EQ</title>
+  <meta name="description" content="Flatten any headphone or IEM with 8,850+ AutoEq profiles, simulate other headphones, and shape with unlimited Pro-Q parametric EQ — cross-platform for macOS & Windows." />
   <link rel="icon" type="image/png" href="./icon.png" />
   <style>
     :root {
@@ -347,13 +347,14 @@
     .step-num {
       display: inline-grid;
       place-items: center;
-      width: 26px;
-      height: 26px;
-      border-radius: 7px;
+      min-width: 28px;
+      height: 24px;
+      padding: 0 8px;
+      border-radius: 6px;
       background: var(--accent-soft);
       color: var(--accent);
       font-weight: 700;
-      font-size: 12px;
+      font-size: 11px;
       margin-bottom: 10px;
     }
 
@@ -426,26 +427,26 @@
     <header class="hero">
       <div class="hero-badge">
         <span class="dot"></span>
-        <span id="hero-version" class="mono">v1.0.0 · macOS 14.2+ Apple Silicon · Free &amp; Open Source</span>
+        <span id="hero-version" class="mono">v1.0.0 · Cross-Platform (macOS Ready · Windows Build Next) · Free &amp; Open Source</span>
       </div>
       <h1>Flatten any headphone.<br />Simulate any reference.</h1>
       <p>
         Studio headphone calibration powered by <strong>8,850+ AutoEq profiles</strong>,
-        zero-driver <strong>macOS CoreAudio Process Tap</strong>, headphone-to-headphone simulation,
+        zero-driver <strong>native system audio calibration</strong>, headphone-to-headphone simulation,
         and unlimited <strong>Pro-Q style parametric EQ</strong>.
       </p>
       <div class="hero-cta">
         <a id="hero-pkg-btn" href="https://github.com/flatline-audio/flatline-reference/releases/download/v1.0.0/FlatLine-Reference-v1.0.0.pkg" class="btn btn-primary">
           Download for macOS (.pkg)
         </a>
-        <a id="hero-zip-btn" href="https://github.com/flatline-audio/flatline-reference/releases/download/v1.0.0/FlatLine-Reference-v1.0.0.zip" class="btn">
-          Standalone .zip
+        <a id="hero-win-btn" href="#install" class="btn">
+          Windows (10 / 11)
         </a>
-        <a href="https://github.com/flatline-audio/flatline-reference" target="_blank" rel="noopener" class="btn">
-          View Source
+        <a id="hero-zip-btn" href="https://github.com/flatline-audio/flatline-reference/releases/download/v1.0.0/FlatLine-Reference-v1.0.0.zip" class="btn">
+          macOS .zip
         </a>
       </div>
-      <div class="hero-meta mono">Zero BlackHole required · Works with USB DACs, Bluetooth IEMs &amp; Studio Interfaces</div>
+      <div class="hero-meta mono">Works with USB DACs, Bluetooth IEMs &amp; Studio Interfaces · macOS 14.2+ &amp; Windows 10/11</div>
 
       <!-- Interactive Preview Widget -->
       <div class="demo-card">
@@ -495,8 +496,8 @@
           <p>Search over-ear headphones, IEMs, and earbuds measured by oratory1990, crinacle, Rtings, and Innerfidelity with instant local offline caching.</p>
         </div>
         <div class="card">
-          <h3>Zero-Driver CoreAudio Tap</h3>
-          <p>Calibrate Spotify, Apple Music, YouTube, and DAWs directly into any headphones, Bluetooth IEMs, or USB DAC using Apple's native macOS Process Tap.</p>
+          <h3>Zero-Driver System Audio</h3>
+          <p>Calibrate Spotify, Apple Music, YouTube, and DAWs directly into any headphones, Bluetooth IEMs, or USB DAC—via native CoreAudio Process Tap on macOS and WASAPI / EqualizerAPO on Windows.</p>
         </div>
         <div class="card">
           <h3>Headphone Simulation</h3>
@@ -518,23 +519,23 @@
     </section>
 
     <section id="install">
-      <h2 class="section-title">Install in 30 seconds</h2>
-      <p class="section-sub">Requires macOS 14.2+ on Apple Silicon (M1 / M2 / M3 / M4). Saved presets persist safely across updates.</p>
+      <h2 class="section-title">Install on macOS &amp; Windows</h2>
+      <p class="section-sub">Saved presets and AutoEq caches persist safely across updates.</p>
       <div class="steps">
         <div class="card">
-          <div class="step-num mono">1</div>
-          <h3>Open the .pkg Installer</h3>
-          <p>Download <strong>FlatLine-Reference-v1.0.0.pkg</strong>. If macOS Gatekeeper warns on first open, right-click the file and choose <strong>Open</strong> (or allow in Privacy &amp; Security).</p>
+          <div class="step-num mono">macOS</div>
+          <h3>1-Click .pkg Installer (macOS 14.2+)</h3>
+          <p>Download <strong>FlatLine-Reference-v1.0.0.pkg</strong> and open it *(right-click → Open if Gatekeeper prompts)*. Then switch to <strong>System macOS → Direct Tap</strong>, pick your headphones/DAC, and click <strong>Start DSP</strong>.</p>
         </div>
         <div class="card">
-          <div class="step-num mono">2</div>
-          <h3>Launch FlatLine Reference</h3>
-          <p>Open <strong>FlatLine Reference</strong> from Applications or Spotlight. Standalone playback &amp; test signals work immediately.</p>
+          <div class="step-num mono">WIN</div>
+          <h3>Windows 10 / 11 Support</h3>
+          <p>The core DSP, 8,850+ AutoEq catalog, Pro-Q EQ, and standalone player are cross-platform. A native <strong>Windows .exe installer</strong> (with WASAPI loopback + EqualizerAPO export) is queued for the next release—or clone &amp; run via Python today.</p>
         </div>
         <div class="card">
-          <div class="step-num mono">3</div>
-          <h3>Enable Direct System Audio</h3>
-          <p>Switch to <strong>System macOS → Direct Tap</strong>, pick your headphones or DAC, click <strong>Start DSP</strong>, and click <strong>Allow</strong> when macOS asks for System Audio Recording.</p>
+          <div class="step-num mono">PRO</div>
+          <h3>EqualizerAPO &amp; Hardware Export</h3>
+          <p>Use <strong>⚙ → Export ParametricEQ (.txt)</strong> anytime to load your exact flattened + simulated + Pro-Q curve into EqualizerAPO on Windows, Peace EQ, Qudelix-5K, or Roon.</p>
         </div>
       </div>
     </section>
@@ -653,13 +654,19 @@
         if (!Array.isArray(releases) || !releases.length) return;
         const latest = releases[0];
         const pkg = (latest.assets || []).find(a => a.name.endsWith('.pkg'));
+        const exe = (latest.assets || []).find(a => a.name.endsWith('.exe'));
         const zip = (latest.assets || []).find(a => a.name.endsWith('.zip'));
         if (pkg) {
           document.getElementById('hero-pkg-btn').href = pkg.browser_download_url;
           document.getElementById('nav-dl-btn').href = pkg.browser_download_url;
         }
+        if (exe) {
+          const winBtn = document.getElementById('hero-win-btn');
+          winBtn.href = exe.browser_download_url;
+          winBtn.textContent = 'Download for Windows (.exe)';
+        }
         if (zip) document.getElementById('hero-zip-btn').href = zip.browser_download_url;
-        document.getElementById('hero-version').textContent = `${latest.tag_name} · macOS 14.2+ Apple Silicon · Free & Open Source`;
+        document.getElementById('hero-version').textContent = `${latest.tag_name} · Cross-Platform (macOS & Windows) · Free & Open Source`;
 
         const list = document.getElementById('release-list');
         list.innerHTML = releases.map(rel => {
