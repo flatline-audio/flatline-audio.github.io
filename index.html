@@ -51,6 +51,7 @@
     html, body {
       margin: 0;
       padding: 0;
+      padding-top: 60px;
       background: var(--bg);
       color: var(--text);
       font-family: var(--font-ui);
@@ -95,16 +96,16 @@
       z-index: 1;
     }
 
-    /* Top Scroll Progress Hairline */
+    /* Top Scroll Progress Hairline — Anchored flush inside fixed nav with Apple fade opacity */
     #scroll-progress {
-      position: fixed;
-      top: 60px;
+      position: absolute;
+      bottom: 0;
       left: 0;
-      height: 2px;
+      height: 1.5px;
       width: 0%;
-      z-index: 30;
-      background: linear-gradient(90deg, #fb7185 0%, #34d399 48%, #38bdf8 100%);
-      box-shadow: 0 0 12px rgba(56, 189, 248, 0.6);
+      opacity: 0;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.45) 70%, rgba(255, 255, 255, 0.85) 100%);
+      transition: opacity 0.32s ease;
       pointer-events: none;
     }
 
@@ -271,14 +272,23 @@
       padding: 0 24px;
     }
 
-    /* Nav */
+    /* Nav — Permanently Anchored Apple Frosted Glass Header */
     nav {
-      position: sticky;
+      position: fixed;
       top: 0;
-      z-index: 20;
-      backdrop-filter: blur(14px);
-      background: rgba(8, 9, 11, 0.84);
-      border-bottom: 1px solid var(--border);
+      left: 0;
+      right: 0;
+      z-index: 40;
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      background: rgba(8, 9, 11, 0.62);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+
+    nav.is-scrolled {
+      background: rgba(8, 9, 11, 0.88);
+      border-bottom-color: rgba(255, 255, 255, 0.10);
     }
 
     .nav-inner {
@@ -1090,7 +1100,6 @@
 </head>
 <body data-section="overview">
   <div id="ambient-aura" aria-hidden="true"></div>
-  <div id="scroll-progress" aria-hidden="true"></div>
 
   <!-- Floating Apple-Style Section Rail -->
   <aside class="section-rail" aria-label="Page Sections">
@@ -1101,7 +1110,7 @@
     <a href="#releases" class="rail-dot" data-sec="releases" data-label="Releases"></a>
   </aside>
 
-  <nav>
+  <nav id="site-nav">
     <div class="container nav-inner">
       <a href="#" class="brand">
         <img src="./icon-stealth.png" alt="FlatLine Reference Icon" />
@@ -1116,6 +1125,7 @@
         <a id="nav-dl-btn" href="https://github.com/flatline-audio/flatline-reference/releases/download/v1.3.2/FlatLine-Reference-v1.3.2.pkg" class="btn btn-primary btn-sm">Download .pkg</a>
       </div>
     </div>
+    <div id="scroll-progress" aria-hidden="true"></div>
   </nav>
 
   <main class="container">
@@ -2220,6 +2230,7 @@
       const tracked = Array.from(document.querySelectorAll('[data-track-section]'));
       const railDots = Array.from(document.querySelectorAll('.rail-dot'));
       const progressBar = document.getElementById('scroll-progress');
+      const siteNav = document.getElementById('site-nav');
       const heroDemo = document.querySelector('.demo-card');
 
       morphSections.forEach((sec) => sec.classList.add('is-entering'));
@@ -2239,8 +2250,14 @@
         rafTick = false;
         const y = window.scrollY || 0;
         const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        if (siteNav) {
+          siteNav.classList.toggle('is-scrolled', y > 16);
+        }
         if (progressBar) {
-          progressBar.style.width = `${Math.min(100, (y / maxScroll) * 100).toFixed(2)}%`;
+          const pct = Math.min(100, (y / maxScroll) * 100);
+          progressBar.style.width = `${pct.toFixed(2)}%`;
+          // Smooth Apple fade opacity: invisible at top, gently fades in as you scroll
+          progressBar.style.opacity = y > 18 ? String(Math.min(0.85, (y - 18) / 140)) : '0';
         }
 
         // Smooth Apple-style Hero Studio Window 3D morph as user scrolls past hero
