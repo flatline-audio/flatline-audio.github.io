@@ -659,6 +659,215 @@
       section { padding: 40px 0; }
       .section-title { font-size: 22px; }
     }
+
+    /* Strip Window Showcase Section (v1.3.2) */
+    .strip-showcase-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+
+    .strip-controls-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .strip-pill-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .strip-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--secondary);
+      font-family: var(--font-ui);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .strip-pill:hover {
+      color: var(--text);
+      border-color: var(--text);
+    }
+
+    .strip-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #090a0d;
+    }
+
+    .strip-color-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      display: inline-block;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .site-strip-stage {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 14px;
+      display: flex;
+      justify-content: center;
+      overflow-x: auto;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      background-size: 18px 18px;
+    }
+
+    .site-strip-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 14px;
+      background: rgba(20, 22, 28, 0.92);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.55);
+      height: 70px;
+      max-width: 100%;
+      transition: height 0.22s ease;
+    }
+
+    .site-strip-bar.tall {
+      height: 132px;
+    }
+
+    .site-strip-track {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      height: 100%;
+      overflow-x: auto;
+      scrollbar-width: none;
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .site-strip-track::-webkit-scrollbar { display: none; }
+
+    .site-strip-mod {
+      position: relative;
+      height: 100%;
+      flex: 0 0 auto;
+      border-radius: 9px;
+      background: #0a0b0e;
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .site-strip-mod.hidden { display: none; }
+
+    .site-strip-mod canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .site-strip-tag {
+      position: absolute;
+      top: 3px;
+      left: 5px;
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .site-strip-hud {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 10px;
+      font-size: 10.5px;
+    }
+
+    .site-strip-stat {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 36px;
+    }
+
+    .site-strip-stat span:first-child {
+      font-size: 8px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .site-strip-stat span:last-child {
+      font-size: 11px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .site-strip-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding-left: 8px;
+      border-left: 1px solid var(--border);
+      flex: 0 0 auto;
+    }
+
+    .site-strip-pill-btn {
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--elevated);
+      border: 1px solid var(--border);
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .site-strip-on {
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      background: var(--accent);
+      color: #090a0d;
+    }
+
+    .mod-cat-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 22px 0 10px;
+    }
+
+    .algo-badge {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--result);
+      background: rgba(56, 189, 248, 0.10);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-radius: 6px;
+      padding: 2px 7px;
+      margin-bottom: 8px;
+    }
   </style>
 </head>
 <body>
@@ -670,10 +879,11 @@
       </a>
       <div class="nav-links">
         <a class="nav-text-link" href="#features">Features</a>
+        <a class="nav-text-link" href="#strip-window">Strip Window</a>
         <a class="nav-text-link" href="#install">Install</a>
         <a class="nav-text-link" href="#releases">Releases</a>
         <a class="nav-text-link" href="https://github.com/flatline-audio/flatline-reference" target="_blank" rel="noopener">GitHub</a>
-        <a id="nav-dl-btn" href="https://github.com/flatline-audio/flatline-reference/releases/download/v1.0.0/FlatLine-Reference-v1.0.0.pkg" class="btn btn-primary btn-sm">Download .pkg</a>
+        <a id="nav-dl-btn" href="https://github.com/flatline-audio/flatline-reference/releases/download/v1.3.2/FlatLine-Reference-v1.3.2.pkg" class="btn btn-primary btn-sm">Download .pkg</a>
       </div>
     </div>
   </nav>
@@ -682,22 +892,22 @@
     <header class="hero">
       <div class="hero-badge">
         <span class="dot"></span>
-        <span id="hero-version" class="mono">v1.0.0 · Cross-Platform (macOS Ready · Windows Build Next) · Free &amp; Open Source</span>
+        <span id="hero-version" class="mono">v1.3.2 · Modular Strip Window &amp; True Additive RGB · Free &amp; Open Source</span>
       </div>
       <h1>Flatten any headphone.<br />Simulate any reference.</h1>
       <p>
         Studio headphone calibration powered by <strong>8,850+ AutoEq profiles</strong>,
         zero-driver <strong>native system audio calibration</strong>, headphone-to-headphone simulation,
-        and unlimited <strong>Parametric EQ</strong>.
+        unlimited <strong>Parametric EQ</strong>, and a modular <strong>Pro Metering Strip Window</strong>.
       </p>
       <div class="hero-cta">
-        <a id="hero-pkg-btn" href="https://github.com/flatline-audio/flatline-reference/releases/download/v1.0.0/FlatLine-Reference-v1.0.0.pkg" class="btn btn-primary">
+        <a id="hero-pkg-btn" href="https://github.com/flatline-audio/flatline-reference/releases/download/v1.3.2/FlatLine-Reference-v1.3.2.pkg" class="btn btn-primary">
           Download for macOS (.pkg)
         </a>
         <a id="hero-win-btn" href="#install" class="btn">
           Windows (10 / 11)
         </a>
-        <a id="hero-zip-btn" href="https://github.com/flatline-audio/flatline-reference/releases/download/v1.0.0/FlatLine-Reference-v1.0.0.zip" class="btn">
+        <a id="hero-zip-btn" href="https://github.com/flatline-audio/flatline-reference/releases/download/v1.3.2/FlatLine-Reference-v1.3.2.zip" class="btn">
           macOS .zip
         </a>
       </div>
@@ -811,12 +1021,165 @@
           <p>Double-click to add unlimited bands on top of your flat base. 8 curve types, 12–48 dB/oct slopes, scroll-wheel Q, Band Solo, and double-click-to-reset everywhere.</p>
         </div>
         <div class="card">
-          <h3>Auto-Loud + Brickwall Limiter</h3>
-          <p>Perceptual loudness matching keeps volume stable against bypass, backed by a bit-transparent -0.5 dBFS stereo-linked peak limiter with zero distortion.</p>
+          <h3>100% Uncompressed 64-Bit DSP</h3>
+          <p>Zero hidden limiter or compression. Switch live between <strong>Natural Analog (2× 96 kHz Vicanek)</strong>, <strong>Zero Latency (1×)</strong>, and <strong>Linear Phase (2049-tap FIR)</strong> with decoupled Smart Headroom and honest <code>CLIP · Fix</code>.</p>
         </div>
         <div class="card">
-          <h3>6 Themes, Focus Mode &amp; FFT Peaks</h3>
-          <p>Obsidian Dark, macOS Light, OLED Black, Warm Taupe, Direct Metering, and Custom themes with WCAG contrast, hover-reveal sidebar, and live FFT Peak Hold.</p>
+          <h3>Liquid Glass, 6 Themes &amp; Phase Overlay</h3>
+          <p>Native macOS Liquid Glass vibrancy, Obsidian Dark, macOS Light, OLED Black, Warm Taupe, Direct Metering, and Custom themes—plus live Phase Response (<code>-180° ↔ +180°</code>) and Tonal Tilt guides.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="strip-window">
+      <h2 class="section-title">Modular Floating Strip Window</h2>
+      <p class="section-sub">
+        Press <strong>⌘⇧M</strong> (or click the yellow minimize button) to morph FlatLine Reference into an Always-on-Top studio metering rack. Resize any module individually (up to 760 px wide) or pull the bar taller (68 px → 200 px)—the window follows automatically with zero gaps.
+      </p>
+
+      <!-- Interactive Live Strip Window Preview -->
+      <div class="strip-showcase-card" aria-label="Interactive Strip Window Preview">
+        <div class="strip-controls-bar">
+          <div class="strip-pill-group" id="site-strip-colors">
+            <button class="strip-pill active" data-scol="rgb"><span class="strip-color-dot" style="background:linear-gradient(135deg,#ef4444,#22c55e,#38bdf8)"></span>True Additive RGB</button>
+            <button class="strip-pill" data-scol="dj3"><span class="strip-color-dot" style="background:linear-gradient(135deg,#f43f5e,#f59e0b,#0ea5e9)"></span>3-Band Split (DJ)</button>
+            <button class="strip-pill" data-scol="greyscale"><span class="strip-color-dot" style="background:linear-gradient(135deg,#94a3b8,#f8fafc)"></span>Greyscale</button>
+            <button class="strip-pill" data-scol="thermal"><span class="strip-color-dot" style="background:linear-gradient(135deg,#6366f1,#ec4899,#fb923c)"></span>Thermal Inferno</button>
+            <button class="strip-pill" data-scol="phosphor"><span class="strip-color-dot" style="background:linear-gradient(135deg,#059669,#6ee7b7)"></span>Phosphor Scope</button>
+            <button class="strip-pill" data-scol="nordic"><span class="strip-color-dot" style="background:linear-gradient(135deg,#2563eb,#bae6fd)"></span>Nordic Ice</button>
+          </div>
+          <div class="strip-pill-group">
+            <button id="site-strip-height-btn" class="strip-pill" type="button">Height: Compact (68px)</button>
+          </div>
+        </div>
+
+        <div class="strip-pill-group" style="margin-bottom:12px;" id="site-strip-mod-toggles">
+          <span class="mono" style="font-size:11px; color:var(--muted); margin-right:4px;">Modules:</span>
+          <button class="strip-pill active" data-smod="eq">EQ</button>
+          <button class="strip-pill active" data-smod="rta">32-Band RTA</button>
+          <button class="strip-pill active" data-smod="wave">Waveform</button>
+          <button class="strip-pill active" data-smod="spec">Spectrogram</button>
+          <button class="strip-pill active" data-smod="gonio">Goniometer</button>
+          <button class="strip-pill" data-smod="pan">Stereo Pan</button>
+          <button class="strip-pill active" data-smod="vu">Stereo VU</button>
+          <button class="strip-pill" data-smod="ir">Impulse Resp.</button>
+          <button class="strip-pill" data-smod="hud">DSP HUD</button>
+        </div>
+
+        <div class="site-strip-stage">
+          <div id="site-strip-bar" class="site-strip-bar">
+            <div class="site-strip-track">
+              <div class="site-strip-mod" data-smod-box="eq" style="width:128px;"><canvas id="ss-eq"></canvas><span class="site-strip-tag mono">EQ</span></div>
+              <div class="site-strip-mod" data-smod-box="rta" style="width:148px;"><canvas id="ss-rta"></canvas><span class="site-strip-tag mono">RTA</span></div>
+              <div class="site-strip-mod" data-smod-box="wave" style="width:210px;"><canvas id="ss-wave"></canvas><span class="site-strip-tag mono">WAVE</span></div>
+              <div class="site-strip-mod" data-smod-box="spec" style="width:136px;"><canvas id="ss-spec"></canvas><span class="site-strip-tag mono">SPEC</span></div>
+              <div class="site-strip-mod" data-smod-box="gonio" id="ss-gonio-box" style="width:54px;"><canvas id="ss-gonio"></canvas><span class="site-strip-tag mono">M/S</span></div>
+              <div class="site-strip-mod hidden" data-smod-box="pan" style="width:128px;"><canvas id="ss-pan"></canvas><span class="site-strip-tag mono">PAN</span></div>
+              <div class="site-strip-mod" data-smod-box="vu" style="width:132px;"><canvas id="ss-vu"></canvas><span class="site-strip-tag mono">VU+TP</span></div>
+              <div class="site-strip-mod hidden" data-smod-box="ir" style="width:132px;"><canvas id="ss-ir"></canvas><span class="site-strip-tag mono">IR</span></div>
+              <div class="site-strip-mod site-strip-hud hidden" data-smod-box="hud">
+                <div class="site-strip-stat"><span>LAT</span><span class="mono" style="color:var(--text)">2.7ms</span></div>
+                <div class="site-strip-stat"><span>LOAD</span><span id="ss-hud-load" class="mono" style="color:#38bdf8">3.2%</span></div>
+                <div class="site-strip-stat"><span>XRUN</span><span class="mono" style="color:#34d399">0</span></div>
+              </div>
+            </div>
+            <div class="site-strip-actions">
+              <span class="site-strip-pill-btn">Moondrop NiceBuds ▾</span>
+              <span class="site-strip-on">ON</span>
+              <span class="site-strip-pill-btn" title="5-Row Grouped Strip Menu">⊞</span>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-top:10px; font-size:12px; color:var(--muted);">
+          <span><strong>Live interactive preview:</strong> Toggle modules, switch height (<code>68px</code> ↔ <code>132px</code>), or click any color mode above to see every module recolor in real time.</span>
+          <span class="mono">Pinned Right Controls · 5-Row Grouped ⊞ Menu</span>
+        </div>
+      </div>
+
+      <!-- Complete Module & Algorithm Architecture Breakdown -->
+      <div class="mod-cat-title mono">Analyzers</div>
+      <div class="grid-3">
+        <div class="card">
+          <span class="algo-badge mono">64-Bit Vicanek / FIR Magnitude</span>
+          <h3>Reference EQ Preview</h3>
+          <p>Displays only your clean <strong>Final Result</strong> magnitude response (with Live FFT cleanly separated into its own RTA module). Automatically reveals dB and frequency scale labels when resized taller.</p>
+        </div>
+        <div class="card">
+          <span class="algo-badge mono">IEC 61260 1/3-Octave Hann FFT</span>
+          <h3>32-Band Live RTA / FFT</h3>
+          <p>Computes 32 ISO-standard 1/3-octave bands (20 Hz–20 kHz) via Hann-windowed 2048-point DFT with true <strong>RMS power integration</strong>, ballistic decay, and floating peak-hold caps.</p>
+        </div>
+        <div class="card">
+          <span class="algo-badge mono">True Additive RGB + Dual-Envelope</span>
+          <h3>Scrolling Live Waveform</h3>
+          <p>Stretchable up to 760 px wide. Plots outer Peak + inner RMS time-domain envelopes colored by <strong>3-channel Additive RGB</strong> (Rec.709 green-tamed + pink-slope boosted) or 3-Band DJ Split with red clip ticks.</p>
+        </div>
+        <div class="card">
+          <span class="algo-badge mono">20 Hz–20 kHz Waterfall Heat-Map</span>
+          <h3>Live Scrolling Spectrogram</h3>
+          <p>Plots frequency vs. time in real time—instantly revealing hidden headphone resonances, 50/60 Hz hum, vocal sibilance streaks, and Bluetooth SBC/AAC 16 kHz codec cutoffs.</p>
+        </div>
+      </div>
+
+      <div class="mod-cat-title mono">Stereo &amp; Phase</div>
+      <div class="grid-3">
+        <div class="card">
+          <span class="algo-badge mono">45° M/S Lissajous Vectorscope</span>
+          <h3>Stereo Goniometer</h3>
+          <p>Projects live stereo pairs via <code>x = (L−R)/√2</code>, <code>y = (L+R)/√2</code> with phosphor trail decay. Scales proportionally as a true square when you pull the Strip Window taller.</p>
+        </div>
+        <div class="card">
+          <span class="algo-badge mono">Per-Frequency L ↔ R Balance</span>
+          <h3>Stereo Pan &amp; Driver Field</h3>
+          <p>Maps stereo width and Left/Right pan center across frequency bands (40 Hz–16 kHz) so you can verify dead-center mono sub-bass and spot headphone/IEM driver channel mismatch.</p>
+        </div>
+        <div class="card">
+          <span class="algo-badge mono">Pearson Correlation (−1 ↔ +1)</span>
+          <h3>Stereo Phase Correlation</h3>
+          <p>Real-time normalized inner product <code>∑(L·R) / √(∑L²·∑R²)</code> highlighting mono compatibility (<code>+1.00</code>), natural stereo width, and out-of-phase cancellation warnings (<code>&lt; 0</code>).</p>
+        </div>
+      </div>
+
+      <div class="mod-cat-title mono">Metering &amp; Engineering Debug</div>
+      <div class="grid-3">
+        <div class="card">
+          <span class="algo-badge mono">ANSI C16.5 VU · 4× dBTP · EBU R128</span>
+          <h3>Output Metering (VU / dBTP / LUFS)</h3>
+          <p>Adaptive centered twin <strong>Stereo Analog VU</strong> needles (300 ms ballistics, 0 VU = −18 dBFS), 1-click switchable to <strong>4× Catmull-Rom True Peak</strong> or <strong>Momentary LUFS</strong> plus instant <code>CLIP · Fix</code>.</p>
+        </div>
+        <div class="card">
+          <span class="algo-badge mono">ITU-R BS.1770-4 · PLR Dynamic Range</span>
+          <h3>Studio Loudness Block</h3>
+          <p>Displays 400 ms K-weighted <strong>Momentary LUFS</strong>, <strong>4× Oversampled True Peak (dBTP)</strong>, and <strong>Peak-to-Loudness Ratio (PLR)</strong> dynamic range simultaneously.</p>
+        </div>
+        <div class="card">
+          <span class="algo-badge mono">Time-Domain Phase Visualizer</span>
+          <h3>Impulse Response Debugger</h3>
+          <p>Visualizes the live impulse response of your active Phase Engine—compare causal zero-pre-ringing (<strong>Natural 2× / Zero Latency</strong>) against symmetric <strong>Linear Phase FIR</strong> pre-ringing.</p>
+        </div>
+        <div class="card">
+          <span class="algo-badge mono">CoreAudio Callback Telemetry</span>
+          <h3>DSP &amp; Latency Diagnostics HUD</h3>
+          <p>Tracks real end-to-end pipeline latency (<code>ms</code>), live CoreAudio callback CPU load + sparkline, scheduling jitter, and an <strong>XRun / dropout counter</strong> to confirm glitch-free 64-bit playback.</p>
+        </div>
+      </div>
+
+      <div class="mod-cat-title mono">Quick Controls &amp; 8 Pro Meter Color Modes</div>
+      <div class="grid-3">
+        <div class="card">
+          <span class="algo-badge mono">Zero-Jitter Tabular Sliders</span>
+          <h3>Quick Mix &amp; Output Trim</h3>
+          <p>Inline Dry/Wet calibration mix (<code>0–100%</code>) and uncompressed Output Trim (<code>±12 dB</code>) with click-to-type exact numbers and double-click-to-reset right inside the strip.</p>
+        </div>
+        <div class="card">
+          <span class="algo-badge mono">Instant Blind Testing</span>
+          <h3>A/B, Phase &amp; Target Switchers</h3>
+          <p>Compare <strong>A / B</strong> EQ states, cycle <strong>NAT / ZERO / LIN</strong> phase engines, or flip between <strong>Flat 0 dB</strong>, <strong>Harman</strong>, and your <strong>Simulated Headphone</strong>—plus a native <code>▾</code> Profile &amp; Preset switcher.</p>
+        </div>
+        <div class="card">
+          <span class="algo-badge mono">8 Synced Studio Palettes</span>
+          <h3>Global Meter Color Grading</h3>
+          <p>Switch every module simultaneously via <strong>⊞ → Meter Color ▸</strong>: <strong>True Additive RGB</strong>, <strong>3-Band Split (DJ)</strong>, <strong>Greyscale</strong>, <strong>Thermal Inferno</strong>, <strong>Phosphor Scope</strong>, <strong>Nordic Ice</strong>, <strong>Theme Sync</strong>, and <strong>Custom…</strong></p>
         </div>
       </div>
     </section>
@@ -871,13 +1234,13 @@
       <div id="release-list" class="release-list">
         <div class="release-card">
           <div>
-            <span class="release-tag mono">v1.0.0</span>
-            <strong>FlatLine Reference v1.0.0</strong>
-            <div style="font-size:12.5px; color:var(--muted); margin-top:4px;">Standalone macOS app, native zero-driver CoreAudio Process Tap, 8,850+ AutoEq profiles, headphone simulation &amp; unlimited Parametric EQ.</div>
+            <span class="release-tag mono">v1.3.2</span>
+            <strong>FlatLine Reference v1.3.2</strong>
+            <div style="font-size:12.5px; color:var(--muted); margin-top:4px;">True Additive RGB metering, 4 new pro debug modules (Spectrogram, Stereo Pan Field, Impulse Response, DSP HUD), 5-row grouped Strip menu &amp; pinned Strip actions.</div>
           </div>
           <div class="release-actions">
-            <a href="https://github.com/flatline-audio/flatline-reference/releases/download/v1.0.0/FlatLine-Reference-v1.0.0.pkg" class="btn btn-primary btn-sm">Download .pkg</a>
-            <a href="https://github.com/flatline-audio/flatline-reference/releases/tag/v1.0.0" target="_blank" rel="noopener" class="btn btn-sm">Notes</a>
+            <a href="https://github.com/flatline-audio/flatline-reference/releases/download/v1.3.2/FlatLine-Reference-v1.3.2.pkg" class="btn btn-primary btn-sm">Download .pkg</a>
+            <a href="https://github.com/flatline-audio/flatline-reference/releases/tag/v1.3.2" target="_blank" rel="noopener" class="btn btn-sm">Notes</a>
           </div>
         </div>
       </div>
@@ -1225,6 +1588,301 @@
     });
 
     drawDemo();
+
+    // ---- Interactive Strip Window Preview Engine (v1.3.2) ----
+    (function initSiteStripPreview() {
+      const bar = document.getElementById('site-strip-bar');
+      if (!bar) return;
+      const clamp01 = (x) => Math.max(0, Math.min(1, x));
+      const hexRgb = (h) => {
+        const s = h.replace('#', '');
+        const n = parseInt(s, 16);
+        return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+      };
+      const mixRgb = (a, b, f) => `rgb(${Math.round(a[0]+(b[0]-a[0])*f)},${Math.round(a[1]+(b[1]-a[1])*f)},${Math.round(a[2]+(b[2]-a[2])*f)})`;
+      const additiveRgb = (lowE, midE, highE, pk = 0.85) => {
+        const rRaw = Math.pow(clamp01(lowE * 1.18), 1.22);
+        const gRaw = Math.pow(clamp01(midE * 0.76), 1.35);
+        const bRaw = Math.pow(clamp01(highE * 1.48), 1.18);
+        const mx = Math.max(rRaw, gRaw, bRaw, 0.001);
+        const gain = 0.74 + 0.26 * clamp01(pk);
+        return `rgb(${Math.round(clamp01((rRaw/mx)*gain*1.05)*255)},${Math.round(clamp01((gRaw/mx)*gain*0.88)*255)},${Math.round(clamp01((bRaw/mx)*gain*1.08)*255)})`;
+      };
+
+      const PALETTES = {
+        rgb:       { id: 'rgb', low: '#ef4444', mid: '#22c55e', high: '#38bdf8', peak: '#ffffff', clip: '#ff3b5c' },
+        dj3:       { id: 'dj3', low: '#f43f5e', mid: '#f59e0b', high: '#0ea5e9', peak: '#fef08a', clip: '#ff2e55' },
+        greyscale: { id: 'greyscale', low: '#9ca3af', mid: '#d1d5db', high: '#f9fafb', peak: '#ffffff', clip: '#f87171' },
+        thermal:   { id: 'thermal', low: '#6366f1', mid: '#ec4899', high: '#fb923c', peak: '#fef3c7', clip: '#ffffff' },
+        phosphor:  { id: 'phosphor', low: '#059669', mid: '#10b981', high: '#6ee7b7', peak: '#fbbf24', clip: '#fb7185' },
+        nordic:    { id: 'nordic', low: '#2563eb', mid: '#38bdf8', high: '#bae6fd', peak: '#ffffff', clip: '#fb7185' },
+      };
+
+      let sColor = 'rgb';
+      let sTall = false;
+      let st = 0;
+      const sWave = [];
+      const sSpec = [];
+      const sRta = new Float32Array(32).fill(0.15);
+      const sPeaks = new Float32Array(32).fill(0.15);
+      const sGonio = [];
+      let sVuL = -12, sVuR = -12;
+
+      const freqCol = (u, pal, amp = 0.75) => {
+        if (pal.id === 'rgb') {
+          return additiveRgb(Math.max(0, 1 - u * 2.35), Math.max(0, 1 - Math.abs(u - 0.48) * 2.45), Math.max(0, (u - 0.44) * 1.9), amp);
+        }
+        if (pal.id === 'dj3') return u < 0.30 ? pal.low : u < 0.68 ? pal.mid : pal.high;
+        const cL = hexRgb(pal.low), cM = hexRgb(pal.mid), cH = hexRgb(pal.high);
+        const f = pal.id === 'thermal' ? amp : u;
+        return f < 0.5 ? mixRgb(cL, cM, f * 2) : mixRgb(cM, cH, (f - 0.5) * 2);
+      };
+
+      function resizeStripCanvases() {
+        const dpr = window.devicePixelRatio || 1;
+        const gBox = document.getElementById('ss-gonio-box');
+        if (gBox) gBox.style.width = sTall ? '116px' : '54px';
+        ['ss-eq', 'ss-rta', 'ss-wave', 'ss-spec', 'ss-gonio', 'ss-pan', 'ss-vu', 'ss-ir'].forEach((id) => {
+          const cv = document.getElementById(id);
+          if (!cv || !cv.parentElement) return;
+          const r = cv.parentElement.getBoundingClientRect();
+          if (r.width < 6 || r.height < 6) return;
+          cv.width = Math.round(r.width * dpr);
+          cv.height = Math.round(r.height * dpr);
+        });
+      }
+
+      document.querySelectorAll('#site-strip-colors .strip-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          sColor = btn.dataset.scol;
+          document.querySelectorAll('#site-strip-colors .strip-pill').forEach((b) => b.classList.toggle('active', b === btn));
+        });
+      });
+
+      document.querySelectorAll('#site-strip-mod-toggles .strip-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const on = !btn.classList.contains('active');
+          btn.classList.toggle('active', on);
+          const box = document.querySelector(`[data-smod-box="${btn.dataset.smod}"]`);
+          if (box) box.classList.toggle('hidden', !on);
+          requestAnimationFrame(resizeStripCanvases);
+        });
+      });
+
+      const hBtn = document.getElementById('site-strip-height-btn');
+      hBtn.addEventListener('click', () => {
+        sTall = !sTall;
+        bar.classList.toggle('tall', sTall);
+        hBtn.classList.toggle('active', sTall);
+        hBtn.textContent = sTall ? 'Height: Studio Rack (132px)' : 'Height: Compact (68px)';
+        setTimeout(resizeStripCanvases, 240);
+        resizeStripCanvases();
+      });
+
+      function renderSiteStrip() {
+        st += 0.048;
+        const pal = PALETTES[sColor] || PALETTES.rgb;
+        const dpr = window.devicePixelRatio || 1;
+
+        const kick = Math.pow(Math.max(0, Math.sin(st * 2.4)), 5);
+        const snare = Math.pow(Math.max(0, Math.sin(st * 2.4 - 1.57)), 7);
+        const hat = Math.pow(Math.max(0, Math.sin(st * 9.6)), 6) * 0.72;
+        const lowE = clamp01(0.14 + kick * 0.82);
+        const midE = clamp01(0.18 + snare * 0.62 + 0.16 * Math.sin(st * 0.9) * 0.5);
+        const highE = clamp01(0.10 + hat * 0.8 + snare * 0.3);
+        const pk = Math.max(lowE, midE, highE);
+        const rms = pk * 0.68;
+        sWave.push({ lowE, midE, highE, pk, rms });
+        if (sWave.length > 220) sWave.shift();
+
+        const col = new Float32Array(32);
+        for (let i = 0; i < 32; i++) {
+          const u = i / 31;
+          const v = clamp01(
+            lowE * Math.exp(-Math.pow((u - 0.12) / 0.16, 2)) +
+            midE * Math.exp(-Math.pow((u - 0.48) / 0.20, 2)) +
+            highE * Math.exp(-Math.pow((u - 0.84) / 0.18, 2)) + Math.random() * 0.05
+          );
+          col[i] = v;
+          sRta[i] += (v - sRta[i]) * (v > sRta[i] ? 0.45 : 0.14);
+          if (sRta[i] >= sPeaks[i]) sPeaks[i] = sRta[i];
+          else sPeaks[i] = Math.max(sRta[i], sPeaks[i] - 0.008);
+        }
+        sSpec.push(col);
+        if (sSpec.length > 140) sSpec.shift();
+
+        const pts = [];
+        for (let k = 0; k < 22; k++) {
+          const ph = st * 5 + k * 0.35;
+          pts.push([Math.sin(ph) * (0.35 + pk * 0.45), Math.sin(ph + 0.45) * (0.35 + pk * 0.45)]);
+        }
+        sGonio.push({ pts, lowE, midE, highE, pk });
+        if (sGonio.length > 5) sGonio.shift();
+        sVuL += ((-18 + pk * 19) - sVuL) * 0.18;
+        sVuR += ((-18 + pk * 18.2) - sVuR) * 0.18;
+        const loadEl = document.getElementById('ss-hud-load');
+        if (loadEl) loadEl.textContent = `${(3.1 + Math.sin(st) * 0.4).toFixed(1)}%`;
+
+        // 1. EQ
+        const cvEq = document.getElementById('ss-eq');
+        if (cvEq && cvEq.width > 0) {
+          const ctx = cvEq.getContext('2d'), w = cvEq.width / dpr, h = cvEq.height / dpr;
+          ctx.save(); ctx.scale(dpr, dpr); ctx.clearRect(0, 0, w, h);
+          const midY = h * 0.5;
+          ctx.strokeStyle = 'rgba(148,163,184,0.18)'; ctx.setLineDash([3, 3]);
+          ctx.beginPath(); ctx.moveTo(4, midY); ctx.lineTo(w - 4, midY); ctx.stroke(); ctx.setLineDash([]);
+          const grad = ctx.createLinearGradient(0, 0, w, 0);
+          grad.addColorStop(0, pal.low); grad.addColorStop(0.5, pal.mid); grad.addColorStop(1, pal.high);
+          ctx.beginPath();
+          for (let x = 0; x <= w; x += 2) {
+            const u = x / Math.max(1, w);
+            const db = 2.4 * Math.exp(-Math.pow((u - 0.16) / 0.13, 2)) - 1.3 * Math.exp(-Math.pow((u - 0.56) / 0.14, 2)) + 1.6 * Math.exp(-Math.pow((u - 0.84) / 0.12, 2));
+            const y = midY - (db / 12) * (h * 0.4);
+            if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = grad; ctx.lineWidth = 2; ctx.stroke();
+          ctx.lineTo(w, midY); ctx.lineTo(0, midY); ctx.closePath();
+          ctx.fillStyle = grad; ctx.globalAlpha = 0.15; ctx.fill();
+          ctx.restore();
+        }
+
+        // 2. RTA
+        const cvRta = document.getElementById('ss-rta');
+        if (cvRta && cvRta.width > 0) {
+          const ctx = cvRta.getContext('2d'), w = cvRta.width / dpr, h = cvRta.height / dpr;
+          ctx.save(); ctx.scale(dpr, dpr); ctx.clearRect(0, 0, w, h);
+          const pad = 5, plotW = w - pad * 2, plotH = h - 10, gap = 1.4, barW = Math.max(1.8, (plotW - gap * 31) / 32);
+          for (let i = 0; i < 32; i++) {
+            const bh = sRta[i] * plotH, x = pad + i * (barW + gap);
+            ctx.fillStyle = freqCol(i / 31, pal, sRta[i]); ctx.globalAlpha = 0.9;
+            ctx.beginPath(); ctx.roundRect(x, h - 5 - bh, barW, bh, 1.2); ctx.fill();
+            ctx.fillStyle = pal.peak; ctx.globalAlpha = 0.85;
+            ctx.fillRect(x, h - 5 - sPeaks[i] * plotH - 1.2, barW, 1.4);
+          }
+          ctx.restore();
+        }
+
+        // 3. Waveform
+        const cvW = document.getElementById('ss-wave');
+        if (cvW && cvW.width > 0) {
+          const ctx = cvW.getContext('2d'), w = cvW.width / dpr, h = cvW.height / dpr;
+          ctx.save(); ctx.scale(dpr, dpr); ctx.clearRect(0, 0, w, h);
+          const midY = h * 0.5, maxH = h * 0.44;
+          const cols = Math.max(50, Math.floor(w / 2.2)), sl = sWave.slice(-cols), colW = w / cols, sx = w - sl.length * colW;
+          for (let i = 0; i < sl.length; i++) {
+            const s = sl[i], x = sx + i * colW, bw = Math.max(1.2, colW - 0.5);
+            if (pal.id === 'dj3') {
+              ctx.fillStyle = pal.low; ctx.globalAlpha = 0.78; ctx.fillRect(x, midY - s.lowE * maxH, bw, s.lowE * maxH * 2);
+              ctx.fillStyle = pal.mid; ctx.globalAlpha = 0.86; ctx.fillRect(x, midY - s.midE * maxH * 0.78, bw, s.midE * maxH * 1.56);
+              ctx.fillStyle = pal.high; ctx.globalAlpha = 0.95; ctx.fillRect(x, midY - s.highE * maxH * 0.52, bw, s.highE * maxH * 1.04);
+            } else {
+              const colr = pal.id === 'rgb' ? additiveRgb(s.lowE, s.midE, s.highE, s.pk) : freqCol((s.lowE * 0.1 + s.midE * 0.5 + s.highE * 0.9) / (s.lowE + s.midE + s.highE + 1e-4), pal, s.pk);
+              ctx.fillStyle = colr; ctx.globalAlpha = 0.36; ctx.fillRect(x, midY - s.pk * maxH, bw, s.pk * maxH * 2);
+              ctx.globalAlpha = 0.95; ctx.fillRect(x, midY - s.rms * maxH, bw, s.rms * maxH * 2);
+            }
+          }
+          ctx.restore();
+        }
+
+        // 4. Spectrogram
+        const cvSp = document.getElementById('ss-spec');
+        if (cvSp && cvSp.width > 0) {
+          const ctx = cvSp.getContext('2d'), w = cvSp.width / dpr, h = cvSp.height / dpr;
+          ctx.save(); ctx.scale(dpr, dpr); ctx.clearRect(0, 0, w, h);
+          const maxV = Math.max(40, Math.floor(w / 2.2)), sl = sSpec.slice(-maxV), cW = w / maxV, rH = h / 32, sx = w - sl.length * cW;
+          for (let c = 0; c < sl.length; c++) {
+            const arr = sl[c], x = sx + c * cW;
+            for (let r = 0; r < 32; r++) {
+              const v = arr[r]; if (v < 0.06) continue;
+              ctx.fillStyle = freqCol(r / 31, pal, v); ctx.globalAlpha = Math.pow(v, 1.25);
+              ctx.fillRect(x, h - (r + 1) * rH, cW + 0.5, rH + 0.5);
+            }
+          }
+          ctx.restore();
+        }
+
+        // 5. Goniometer
+        const cvG = document.getElementById('ss-gonio');
+        if (cvG && cvG.width > 0) {
+          const ctx = cvG.getContext('2d'), w = cvG.width / dpr, h = cvG.height / dpr;
+          const cx = w * 0.5, cy = h * 0.5, rad = Math.min(w, h) * 0.43;
+          ctx.save(); ctx.scale(dpr, dpr); ctx.clearRect(0, 0, w, h);
+          ctx.strokeStyle = 'rgba(148,163,184,0.2)'; ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI * 2); ctx.moveTo(cx, cy - rad); ctx.lineTo(cx, cy + rad); ctx.moveTo(cx - rad, cy); ctx.lineTo(cx + rad, cy); ctx.stroke();
+          sGonio.forEach((tr, fi) => {
+            ctx.strokeStyle = pal.id === 'rgb' ? additiveRgb(tr.lowE, tr.midE, tr.highE, tr.pk) : pal.high;
+            ctx.globalAlpha = ((fi + 1) / sGonio.length) * 0.9; ctx.lineWidth = fi === sGonio.length - 1 ? 1.5 : 0.9;
+            ctx.beginPath();
+            tr.pts.forEach(([l, r], i) => {
+              const x = cx + ((l - r) * 0.7071) * rad * 1.15, y = cy - ((l + r) * 0.7071) * rad * 1.15;
+              if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+            });
+            ctx.stroke();
+          });
+          ctx.restore();
+        }
+
+        // 6. Stereo Pan Field
+        const cvP = document.getElementById('ss-pan');
+        if (cvP && cvP.width > 0) {
+          const ctx = cvP.getContext('2d'), w = cvP.width / dpr, h = cvP.height / dpr, cx = w * 0.5;
+          ctx.save(); ctx.scale(dpr, dpr); ctx.clearRect(0, 0, w, h);
+          ctx.strokeStyle = 'rgba(148,163,184,0.2)'; ctx.beginPath(); ctx.moveTo(cx, 4); ctx.lineTo(cx, h - 4); ctx.stroke();
+          for (let i = 0; i < 4; i++) {
+            const u = 1 - i / 3, y = 10 + i * ((h - 20) / 3);
+            const hw = (0.1 + u * 0.32) * w * (0.75 + 0.25 * Math.sin(st * 2 + i));
+            ctx.fillStyle = freqCol(u, pal, 0.85); ctx.globalAlpha = 0.35;
+            ctx.beginPath(); ctx.roundRect(cx - hw, y - 3.5, hw * 2, 7, 3.5); ctx.fill();
+            ctx.globalAlpha = 0.95; ctx.beginPath(); ctx.arc(cx, y, 2.8, 0, Math.PI * 2); ctx.fill();
+          }
+          ctx.restore();
+        }
+
+        // 7. Centered Twin Stereo VU
+        const cvV = document.getElementById('ss-vu');
+        if (cvV && cvV.width > 0) {
+          const ctx = cvV.getContext('2d'), w = cvV.width / dpr, h = cvV.height / dpr;
+          ctx.save(); ctx.scale(dpr, dpr); ctx.clearRect(0, 0, w, h);
+          const gap = 5, dW = (w - gap * 3) / 2, r = Math.min(dW * 0.54, h * 0.62), cy = (h - r * 0.72) * 0.5 + r;
+          [sVuL, sVuR].forEach((val, idx) => {
+            const ox = gap + idx * (dW + gap), cx = ox + dW * 0.5;
+            ctx.save(); ctx.beginPath(); ctx.roundRect(ox, 3, dW, h - 6, 6); ctx.clip();
+            ctx.strokeStyle = pal.mid; ctx.globalAlpha = 0.55; ctx.lineWidth = 1.7;
+            ctx.beginPath(); ctx.arc(cx, cy, r, -Math.PI * 0.76, -Math.PI * 0.37); ctx.stroke();
+            ctx.strokeStyle = pal.clip; ctx.globalAlpha = 0.92; ctx.lineWidth = 2.1;
+            ctx.beginPath(); ctx.arc(cx, cy, r, -Math.PI * 0.355, -Math.PI * 0.24); ctx.stroke();
+            const ang = (-0.76 + clamp01((val + 20) / 23) * 0.52) * Math.PI;
+            ctx.strokeStyle = pal.peak; ctx.globalAlpha = 0.95; ctx.lineWidth = 1.5;
+            ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(ang) * (r + 3), cy + Math.sin(ang) * (r + 3)); ctx.stroke();
+            ctx.restore();
+          });
+          ctx.restore();
+        }
+
+        // 8. Impulse Response
+        const cvI = document.getElementById('ss-ir');
+        if (cvI && cvI.width > 0) {
+          const ctx = cvI.getContext('2d'), w = cvI.width / dpr, h = cvI.height / dpr, midY = h * 0.56, px = w * 0.26;
+          ctx.save(); ctx.scale(dpr, dpr); ctx.clearRect(0, 0, w, h);
+          ctx.strokeStyle = 'rgba(148,163,184,0.2)'; ctx.beginPath(); ctx.moveTo(0, midY); ctx.lineTo(w, midY); ctx.moveTo(px, 4); ctx.lineTo(px, h - 4); ctx.stroke();
+          ctx.beginPath();
+          for (let x = 0; x <= w; x += 1.5) {
+            const dx = (x - px) / 8;
+            const v = dx >= 0 ? Math.exp(-dx * 0.58) * Math.cos(dx * 2.35) : 0;
+            const y = midY - (dx >= 0 && dx < 0.35 ? Math.max(v, 1 - dx * 1.15) : v) * (h * 0.38);
+            if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = pal.high; ctx.lineWidth = 1.8; ctx.stroke();
+          ctx.restore();
+        }
+
+        requestAnimationFrame(renderSiteStrip);
+      }
+
+      window.addEventListener('resize', resizeStripCanvases);
+      resizeStripCanvases();
+      requestAnimationFrame(renderSiteStrip);
+    })();
 
     // Auto-sync latest releases from GitHub API
     fetch('https://api.github.com/repos/flatline-audio/flatline-reference/releases')
