@@ -1123,7 +1123,7 @@
         <a class="nav-text-link" href="#releases">Releases</a>
         <a class="nav-text-link" href="./DSP_Industrial_Manual.pdf" target="_blank" rel="noopener">Manual</a>
         <a class="nav-text-link" href="https://github.com/flatline-audio/flatline-reference" target="_blank" rel="noopener">GitHub</a>
-        <a id="nav-dl-btn" href="https://github.com/flatline-audio/flatline-reference/releases/download/v1.3.16/FlatLine-Pro-v1.3.16.pkg" class="btn btn-primary btn-sm">Download .pkg</a>
+        <a id="nav-dl-btn" href="https://github.com/flatline-audio/flatline-reference/releases/download/v1.3.17/FlatLine-Pro-v1.3.17.pkg" class="btn btn-primary btn-sm">Download .pkg</a>
       </div>
     </div>
     <div id="scroll-progress" aria-hidden="true"></div>
@@ -1133,7 +1133,7 @@
     <header id="overview" class="hero" data-track-section="overview">
       <div class="hero-badge">
         <span class="dot"></span>
-        <span id="hero-version" class="mono">v1.3.16 · Dynamic Studio Island Overhaul, Live Resizing &amp; Album Art · Free &amp; Open Source</span>
+        <span id="hero-version" class="mono">v1.3.17 · Adaptive Metering Window &amp; Signature DSP Suite · Free &amp; Open Source</span>
       </div>
       <h1>Flatten any headphone.<br />Simulate any reference.</h1>
       <p>
@@ -1142,7 +1142,7 @@
         unlimited <strong>Parametric EQ</strong>, and a modular <strong>Pro Metering Strip Window</strong>.
       </p>
       <div class="hero-cta">
-        <a id="hero-pkg-btn" href="https://github.com/flatline-audio/flatline-reference/releases/download/v1.3.16/FlatLine-Pro-v1.3.16.pkg" class="btn btn-primary">
+        <a id="hero-pkg-btn" href="https://github.com/flatline-audio/flatline-reference/releases/download/v1.3.17/FlatLine-Pro-v1.3.17.pkg" class="btn btn-primary">
           Download for macOS (.pkg)
         </a>
         <a id="hero-manual-btn" href="./DSP_Industrial_Manual.pdf" target="_blank" rel="noopener" class="btn">
@@ -1151,7 +1151,7 @@
         <a id="hero-win-btn" href="#install" class="btn">
           Windows (10 / 11)
         </a>
-        <a id="hero-zip-btn" href="https://github.com/flatline-audio/flatline-reference/releases/download/v1.3.16/FlatLine-Pro-v1.3.16.zip" class="btn">
+        <a id="hero-zip-btn" href="https://github.com/flatline-audio/flatline-reference/releases/download/v1.3.17/FlatLine-Pro-v1.3.17.zip" class="btn">
           macOS .zip
         </a>
       </div>
@@ -1523,8 +1523,20 @@
       <div id="release-list" class="release-list">
         <div class="release-card">
           <div>
+            <span class="release-tag mono">v1.3.17</span>
+            <strong>Adaptive Metering Window &amp; Signature DSP Suite</strong>
+            <div style="font-size:12.5px; color:var(--muted); margin-top:4px;">Part 3 complete: renamed to Metering Window with mini 3-bar + peak icon, Strip ↔ Full Workstation morphing + 4 presets, 5 Spectrogram styles + Waveform speed link, proportional Goniometer scaling, instant full-history recoloring (zero split seam), 1-Click Translation Check Matrix, Click-to-Fix Delta EQ hotspots, Macro-Dynamics LUFS/PSR timeline, and 3-Band Stereo Width &amp; Sub-Phase Radar.</div>
+          </div>
+          <div class="release-actions">
+            <a href="https://github.com/flatline-audio/flatline-reference/releases/download/v1.3.17/FlatLine-Pro-v1.3.17.pkg" class="btn btn-primary btn-sm">Download .pkg</a>
+            <a href="./DSP_Industrial_Manual.pdf" target="_blank" rel="noopener" class="btn btn-sm">Manual (PDF)</a>
+            <a href="https://github.com/flatline-audio/flatline-reference/releases/tag/v1.3.17" target="_blank" rel="noopener" class="btn btn-sm">Notes</a>
+          </div>
+        </div>
+        <div class="release-card">
+          <div>
             <span class="release-tag mono">v1.3.16</span>
-            <strong>FlatLine Pro v1.3.16</strong>
+            <strong>Dynamic Studio Island Overhaul &amp; Album Art</strong>
             <div style="font-size:12.5px; color:var(--muted); margin-top:4px;">Part 2 Dynamic Studio Island overhaul: always-active Hover to Show trigger, Expanded Content Modes (Both / Now Playing Only / Metering Only), live corner &amp; edge Notch resizing, icon-only left-ear FFT pulse, cached real album artwork &amp; browser media detection, auto-vanishing right-ear volume bar with selectable idle display, and jitter-free GPU volume peek animations.</div>
           </div>
           <div class="release-actions">
@@ -1536,7 +1548,7 @@
         <div class="release-card">
           <div>
             <span class="release-tag mono">v1.3.15</span>
-            <strong>FlatLine Pro v1.3.15</strong>
+            <strong>Lock-Free DSP Engine &amp; Battery Optimization</strong>
             <div style="font-size:12.5px; color:var(--muted); margin-top:4px;">Part 1 Engine &amp; Battery overhaul: lock-free real-time audio→UI pipeline, zero-latency 5 Hz silence throttle, 12 Hz numeric readout throttle, preallocated typed-array Waveform ring, double-blur GPU fix &amp; 1.5× DPR cap, background Desktop Space ingestion, Direct Tap auto-follow output, Menu Bar toggle-off fix &amp; profile switcher, yellow-minimize fix, and single-instance launch guard.</div>
           </div>
           <div class="release-actions">
@@ -1548,7 +1560,7 @@
         <div class="release-card">
           <div>
             <span class="release-tag mono">v1.3.14</span>
-            <strong>FlatLine Pro v1.3.14</strong>
+            <strong>Notch Clipping Fix, Now Playing &amp; SF Pro Menu Bar</strong>
             <div style="font-size:12.5px; color:var(--muted); margin-top:4px;">Fixed Notch analyzer clipping &amp; missing controls, enabled Now Playing with NSAppleEventsUsageDescription + browser/media-key fallback, fixed Menu Bar Main EQ live sync &amp; proportional SF Pro redesign, fixed Strip ghost-reopen bug (unloads WebView on close), and paused hidden Main 60fps loop with zero Swift warnings.</div>
           </div>
           <div class="release-actions">
@@ -1560,7 +1572,7 @@
         <div class="release-card">
           <div>
             <span class="release-tag mono">v1.3.13</span>
-            <strong>FlatLine Pro v1.3.13</strong>
+            <strong>Auto-Switch, Per-App Bypass, Hotkeys &amp; Now Playing</strong>
             <div style="font-size:12.5px; color:var(--muted); margin-top:4px;">4 macOS-native upgrades (CoreAudio Auto-Switch by output UID, Per-App Direct Tap Bypass, interactive frosted Menu Bar Quick Popover with ⌃⌥B/M/A global hotkeys &amp; Mono Check, and Notch Now Playing for Apple Music/Spotify), universal Strip page-scrolling, and protected drag-to-reorder modules with memory.</div>
           </div>
           <div class="release-actions">
@@ -1572,7 +1584,7 @@
         <div class="release-card">
           <div>
             <span class="release-tag mono">v1.3.12</span>
-            <strong>FlatLine Pro v1.3.12</strong>
+            <strong>FlatLine Pro Rebrand &amp; Flatten-the-Curve Intro</strong>
             <div style="font-size:12.5px; color:var(--muted); margin-top:4px;">Rebranded to FlatLine Pro (internal bundle ID preserved), new non-overlapping “Flatten the Curve” launch intro, 4 macOS volume-override fixes (live Accessibility badge, wake recovery, DAC pass-through, 0%/100% peek), and zero-drop Strip Window meter optimizations.</div>
           </div>
           <div class="release-actions">
@@ -1584,7 +1596,7 @@
         <div class="release-card">
           <div>
             <span class="release-tag mono">v1.3.11</span>
-            <strong>FlatLine Reference v1.3.11</strong>
+            <strong>Eco Mode Battery Toggle &amp; Smoother Notch Transitions</strong>
             <div style="font-size:12.5px; color:var(--muted); margin-top:4px;">Always-on RAM/CPU savings (unloaded closed WebViews, lazy view-scoped canvases, Stealth Notch loop pause, idle top-edge tracking guard), opt-in Low-Power / Eco Mode toggle (30 fps + blur off), smoother eased Notch transitions, click-anywhere-to-collapse Notch, and Main Window Strip toggle active ring.</div>
           </div>
           <div class="release-actions">
@@ -1596,7 +1608,7 @@
         <div class="release-card">
           <div>
             <span class="release-tag mono">v1.3.10</span>
-            <strong>FlatLine Reference v1.3.10</strong>
+            <strong>Rounded Camera Notch &amp; Native Volume Meter Peek</strong>
             <div style="font-size:12.5px; color:var(--muted); margin-top:4px;">True rounded MacBook Camera Notch corners with concave shoulders, minimalist right-ear volume meter &amp; right-only volume/mute peek, opt-in macOS Volume Pop-up replacement (CoreAudio + CGEventTap), and 4 Notch/window bug fixes.</div>
           </div>
           <div class="release-actions">
@@ -1608,7 +1620,7 @@
         <div class="release-card">
           <div>
             <span class="release-tag mono">v1.3.9</span>
-            <strong>FlatLine Reference v1.3.9</strong>
+            <strong>60fps Vsync Engine, 50% Refactor &amp; Resizable Goniometer</strong>
             <div style="font-size:12.5px; color:var(--muted); margin-top:4px;">50% codebase refactor, 60fps / Vsync telemetry &amp; GPU meter engine, drag-resizable Stereo Goniometer (72–360 px), 5 latent bug fixes, and bundled Industrial DSP Technical Manual (PDF).</div>
           </div>
           <div class="release-actions">
@@ -2278,18 +2290,50 @@
           winBtn.textContent = 'Download for Windows (.exe)';
         }
         if (zip) document.getElementById('hero-zip-btn').href = zip.browser_download_url;
-        document.getElementById('hero-version').textContent = `${latest.tag_name} · Cross-Platform (macOS & Windows) · Free & Open Source`;
+        const RELEASE_HEADLINES = {
+          'v1.3.17': 'Adaptive Metering Window & Signature DSP Suite',
+          'v1.3.16': 'Dynamic Studio Island Overhaul & Album Art',
+          'v1.3.15': 'Lock-Free DSP Engine & Battery Optimization',
+          'v1.3.14': 'Notch Clipping Fix, Now Playing & SF Pro Menu Bar',
+          'v1.3.13': 'Auto-Switch, Per-App Bypass, Hotkeys & Now Playing',
+          'v1.3.12': 'FlatLine Pro Rebrand & Flatten-the-Curve Intro',
+          'v1.3.11': 'Eco Mode Battery Toggle & Smoother Notch Transitions',
+          'v1.3.10': 'Rounded Camera Notch & Native Volume Meter Peek',
+          'v1.3.9': '60fps Vsync Engine, 50% Refactor & Resizable Goniometer',
+          'v1.3.8': 'Zero Gain-Spike Lock, 5 Goniometer Modes & Notch Polish',
+          'v1.3.7': 'MacBook Camera Notch Dynamic Studio Island',
+          'v1.3.6': '3 Independent Native Windows & Direct Tap Output Fix',
+          'v1.3.5': '8 HD Waveform Shapes, 5 FFT Styles & Option 01 Settings',
+          'v1.3.4': 'Pink-Compensated RGB Waveform & Zero-Flash Resize',
+          'v1.3.3': 'Spectral Core RGB, Per-Module Colors & Two-Pane Menu',
+          'v1.3.2': 'True Additive RGB & 4 Studio Debug Modules',
+          'v1.3.1': 'Elastic Per-Module Resizing & 8 Color Modes',
+          'v1.3.0': 'Modular Pro Metering Strip Window & RMS FFT',
+          'v1.2.1': 'Strip Window FFT Fix & Zero-Jitter Sliders',
+          'v1.2.0': 'Floating Strip Window Mode & Smooth Sliders',
+          'v1.1.0': 'Horizon Canvas Full-Bleed Redesign',
+          'v1.0.0': 'Initial FlatLine Reference Release',
+        };
+        const getHeadline = (rel) => {
+          if (RELEASE_HEADLINES[rel.tag_name]) return RELEASE_HEADLINES[rel.tag_name];
+          const m = (rel.body || '').match(/##\s*\[?v?[\d.]+\]?\s*[—-]\s*[\d-]+\s*[—-]\s*(.+)/);
+          if (m) return m[1].trim();
+          const h3 = (rel.body || '').match(/###\s+(.+)/);
+          return h3 ? h3[1].trim().slice(0, 80) : (rel.name || rel.tag_name);
+        };
+        document.getElementById('hero-version').textContent = `${latest.tag_name} · ${getHeadline(latest)} · Free & Open Source`;
 
         const list = document.getElementById('release-list');
         const renderRelCard = (rel) => {
           const rPkg = (rel.assets || []).find(a => a.name.endsWith('.pkg'));
           const rZip = (rel.assets || []).find(a => a.name.endsWith('.zip'));
           const date = rel.published_at ? new Date(rel.published_at).toLocaleDateString() : '';
+          const headline = getHeadline(rel);
           return `
             <div class="release-card">
               <div>
                 <span class="release-tag mono">${rel.tag_name}</span>
-                <strong>${rel.name || rel.tag_name}</strong>
+                <strong>${headline}</strong>
                 <span class="mono" style="font-size:11.5px; color:var(--muted); margin-left:8px;">${date}</span>
               </div>
               <div class="release-actions">
