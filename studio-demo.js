@@ -24,6 +24,7 @@
   };
 
   const RELEASE_HEADLINES = {
+    'v1.3.18': '2D Bento Metering Grid, Crosshair Resizer, 4-Edge Magnetic Snapping, STATS Loudness Strip & Notch Space Fix',
     'v1.3.17': 'Adaptive Metering Window & Signature DSP Suite',
     'v1.3.16': 'Dynamic Studio Island Overhaul & Album Art',
     'v1.3.15': 'Lock-Free DSP Engine & Battery Optimization',
