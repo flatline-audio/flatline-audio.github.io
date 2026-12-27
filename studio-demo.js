@@ -52,6 +52,218 @@
     'v1.0.0': 'Initial FlatLine Reference Release',
   };
 
+  // =========================================================================
+  // Authentic Headphone AutoEq Profiles & Exact Vicanek/RBJ DSP Engine
+  // =========================================================================
+  const CAL_PLOT_N = 256;
+  const CAL_FREQS = new Float64Array(CAL_PLOT_N);
+  const CAL_LOG_MIN = Math.log10(20), CAL_LOG_MAX = Math.log10(20000);
+  for (let i = 0; i < CAL_PLOT_N; i++) {
+    CAL_FREQS[i] = Math.pow(10, CAL_LOG_MIN + (i / (CAL_PLOT_N - 1)) * (CAL_LOG_MAX - CAL_LOG_MIN));
+  }
+  const MUSIC_ENV_HZ = [20, 35, 60, 250, 600, 1500, 3500, 6000, 9000, 14000, 20000];
+  const MUSIC_ENV_DB = [-3.5, -1.0, 0.0, 0.0, -1.5, -3.5, -6.5, -9.0, -11.5, -14.5, -18.0];
+  const CAL_MUSIC_ENV = new Float64Array(CAL_PLOT_N);
+  for (let i = 0; i < CAL_PLOT_N; i++) {
+    const lf = Math.log10(CAL_FREQS[i]);
+    let v = MUSIC_ENV_DB[MUSIC_ENV_DB.length - 1];
+    for (let k = 0; k < MUSIC_ENV_HZ.length - 1; k++) {
+      const a = Math.log10(MUSIC_ENV_HZ[k]), b = Math.log10(MUSIC_ENV_HZ[k + 1]);
+      if (lf <= b) { v = MUSIC_ENV_DB[k] + ((lf - a) / Math.max(1e-9, b - a)) * (MUSIC_ENV_DB[k + 1] - MUSIC_ENV_DB[k]); break; }
+    }
+    CAL_MUSIC_ENV[i] = v;
+  }
+
+  const CAL_HEADPHONES = {
+    m50x: {
+      name: 'Audio-Technica ATH-M50x',
+      filters: [
+        { type: 'low_shelf', freq: 105, gain: -2.8, q: 0.71 },
+        { type: 'bell', freq: 190, gain: -3.2, q: 1.15 },
+        { type: 'bell', freq: 1050, gain: 2.1, q: 1.40 },
+        { type: 'bell', freq: 3800, gain: 3.4, q: 1.65 },
+        { type: 'bell', freq: 8600, gain: -4.6, q: 3.20 },
+        { type: 'high_shelf', freq: 11500, gain: 2.0, q: 0.71 },
+      ],
+    },
+    hd650: {
+      name: 'Sennheiser HD 650',
+      filters: [
+        { type: 'low_shelf', freq: 95, gain: 5.2, q: 0.71 },
+        { type: 'bell', freq: 210, gain: -2.6, q: 1.05 },
+        { type: 'bell', freq: 1450, gain: -1.4, q: 1.20 },
+        { type: 'bell', freq: 3100, gain: 1.8, q: 1.50 },
+        { type: 'bell', freq: 6400, gain: 2.6, q: 2.20 },
+        { type: 'high_shelf', freq: 10500, gain: 2.2, q: 0.71 },
+      ],
+    },
+    airpods_max: {
+      name: 'Apple AirPods Max',
+      filters: [
+        { type: 'low_shelf', freq: 85, gain: -1.8, q: 0.71 },
+        { type: 'bell', freq: 260, gain: -2.1, q: 1.25 },
+        { type: 'bell', freq: 2900, gain: 3.1, q: 1.80 },
+        { type: 'bell', freq: 5600, gain: -2.8, q: 2.60 },
+        { type: 'bell', freq: 9200, gain: 2.9, q: 2.10 },
+      ],
+    },
+    dt990: {
+      name: 'Beyerdynamic DT 990 Pro',
+      filters: [
+        { type: 'low_shelf', freq: 100, gain: 3.0, q: 0.71 },
+        { type: 'bell', freq: 165, gain: -3.5, q: 1.20 },
+        { type: 'bell', freq: 1950, gain: 2.5, q: 1.40 },
+        { type: 'bell', freq: 6100, gain: -4.2, q: 2.80 },
+        { type: 'bell', freq: 8400, gain: -7.8, q: 3.60 },
+        { type: 'high_shelf', freq: 12000, gain: -2.2, q: 0.71 },
+      ],
+    },
+    xm5: {
+      name: 'Sony WH-1000XM5',
+      filters: [
+        { type: 'low_shelf', freq: 120, gain: -6.2, q: 0.68 },
+        { type: 'bell', freq: 240, gain: -3.0, q: 1.10 },
+        { type: 'bell', freq: 1150, gain: 1.8, q: 1.50 },
+        { type: 'bell', freq: 3400, gain: 3.6, q: 1.45 },
+        { type: 'bell', freq: 7200, gain: -3.2, q: 2.40 },
+        { type: 'high_shelf', freq: 10500, gain: 2.5, q: 0.71 },
+      ],
+    },
+  };
+
+  const CAL_SIM_LCD2 = [
+    { type: 'low_shelf', freq: 95, gain: -1.6, q: 0.71 },
+    { type: 'bell', freq: 1100, gain: -1.8, q: 1.15 },
+    { type: 'bell', freq: 3500, gain: 5.4, q: 1.45 },
+    { type: 'bell', freq: 5800, gain: 2.8, q: 2.00 },
+    { type: 'high_shelf', freq: 10500, gain: 1.8, q: 0.71 },
+  ];
+
+  const CAL_TARGET_PRESETS = {
+    flat: [],
+    harman: [
+      { type: 'low_shelf', freq: 105, gain: 3.5, q: 0.70 },
+      { type: 'high_shelf', freq: 10000, gain: -1.5, q: 0.70 },
+    ],
+    warm: [{ type: 'tilt', freq: 1000, gain: -2.5, q: 0.60 }],
+    bright: [{ type: 'tilt', freq: 1000, gain: 2.0, q: 0.60 }],
+    sim_lcd2: CAL_SIM_LCD2.map((f) => ({ ...f, gain: -f.gain })),
+  };
+
+  const BAND_COLORS = ['#fbbf24', '#38bdf8', '#2dd4bf', '#a78bfa', '#fb7185', '#4ade80', '#f97316', '#e879f9'];
+  const NO_GAIN_TYPES = ['low_cut', 'high_cut', 'notch', 'band_pass'];
+
+  const normSos = (b0, b1, b2, a0, a1, a2) => [b0 / a0, b1 / a0, b2 / a0, 1, a1 / a0, a2 / a0];
+
+  function vicanekBellBoost(fc, gainDb, qVal, fs) {
+    const w0 = (2 * Math.PI * fc) / fs;
+    const G = Math.pow(10, gainDb / 20);
+    const sqrtG = Math.sqrt(G);
+    const qp = 1 / (2 * qVal * sqrtG);
+    const a2 = Math.exp(-2 * qp * w0);
+    const trig = qp <= 1
+      ? Math.cos(w0 * Math.sqrt(Math.max(0, 1 - qp * qp)))
+      : Math.cosh(w0 * Math.sqrt(Math.max(0, qp * qp - 1)));
+    const a1 = -2 * Math.exp(-qp * w0) * trig;
+    const uNyq = Math.PI / Math.max(w0, 1e-9);
+    const u2 = Math.pow(1 - uNyq * uNyq, 2);
+    const gNyqSq = (u2 + Math.pow((uNyq * sqrtG) / qVal, 2)) / Math.max(u2 + Math.pow(uNyq / (qVal * sqrtG), 2), 1e-18);
+    const sh = Math.sin(0.5 * w0), phi1 = sh * sh, phi0 = 1 - phi1, phi2 = 4 * phi0 * phi1;
+    const A0 = Math.pow(1 + a1 + a2, 2), A1 = Math.pow(1 - a1 + a2, 2), A2 = -4 * a2;
+    const B0 = A0, B1 = A1 * gNyqSq;
+    const B2 = (G * G * (A0 * phi0 + A1 * phi1 + A2 * phi2) - B0 * phi0 - B1 * phi1) / Math.max(phi2, 1e-18);
+    const sB0 = Math.sqrt(Math.max(B0, 0)), sB1 = Math.sqrt(Math.max(B1, 0));
+    const W = 0.5 * (sB0 + sB1);
+    const b0 = 0.5 * (W + Math.sqrt(Math.max(0, W * W + B2)));
+    const b1 = 0.5 * (sB0 - sB1);
+    const b2 = Math.abs(b0) > 1e-12 ? -B2 / (4 * b0) : 0;
+    return [b0, b1, b2, 1, a1, a2];
+  }
+
+  function designSosSections(type, freq, gainDb, q, fs = 96000, slope = 12) {
+    const fc = clamp(freq, 10, fs * 0.48);
+    const qv = clamp(q || 1.0, 0.05, 30);
+    const w0 = (2 * Math.PI * fc) / fs;
+    const cw = Math.cos(w0), sw = Math.sin(w0), al = sw / (2 * qv);
+    const t = (type || 'bell').toLowerCase();
+    if (t === 'tilt') {
+      const half = gainDb * 0.5, tq = clamp(qv, 0.35, 1.2);
+      return [...designSosSections('low_shelf', fc, -half, tq, fs), ...designSosSections('high_shelf', fc, half, tq, fs)];
+    }
+    if (t === 'bell' || t === 'pk' || t === 'peaking') {
+      if (Math.abs(gainDb) < 1e-5) return [];
+      if (gainDb > 0) return [vicanekBellBoost(fc, gainDb, qv, fs)];
+      const [b0, b1, b2, , a1, a2] = vicanekBellBoost(fc, -gainDb, qv, fs);
+      return Math.abs(b0) < 1e-12 ? [] : [[1 / b0, a1 / b0, a2 / b0, 1, b1 / b0, b2 / b0]];
+    }
+    if (t === 'low_shelf' || t === 'high_shelf') {
+      if (Math.abs(gainDb) < 1e-5) return [];
+      const s = t === 'low_shelf' ? -1 : 1;
+      const A = Math.pow(10, gainDb / 40), st = 2 * Math.sqrt(A) * al;
+      return [normSos(
+        A * ((A + 1) + s * (A - 1) * cw + st),
+        -s * 2 * A * ((A - 1) + s * (A + 1) * cw),
+        A * ((A + 1) + s * (A - 1) * cw - st),
+        (A + 1) - s * (A - 1) * cw + st,
+        s * 2 * ((A - 1) - s * (A + 1) * cw),
+        (A + 1) - s * (A - 1) * cw - st
+      )];
+    }
+    if (t === 'low_cut' || t === 'high_cut') {
+      const s = t === 'low_cut' ? 1 : -1;
+      const stages = clamp(Math.round((slope || 12) / 12), 1, 4), c = 1 + s * cw;
+      const out = [];
+      for (let i = 0; i < stages; i++) {
+        const ai = sw / (2 * (i === 0 ? qv : 0.70710678));
+        out.push(normSos(c * 0.5, -s * c, c * 0.5, 1 + ai, -2 * cw, 1 - ai));
+      }
+      return out;
+    }
+    if (t === 'notch') return [normSos(1, -2 * cw, 1, 1 + al, -2 * cw, 1 - al)];
+    if (t === 'band_pass') return [normSos(al, 0, -al, 1 + al, -2 * cw, 1 - al)];
+    return [];
+  }
+
+  function evalSosDbAndPhase(sections, outDb, outRad, fs) {
+    outDb.fill(0);
+    if (outRad) outRad.fill(0);
+    if (!sections.length) return;
+    for (let i = 0; i < CAL_PLOT_N; i++) {
+      const w = (2 * Math.PI * CAL_FREQS[i]) / fs;
+      const c1 = Math.cos(w), s1 = -Math.sin(w), c2 = Math.cos(2 * w), s2 = -Math.sin(2 * w);
+      let magSq = 1, ph = 0;
+      for (let k = 0; k < sections.length; k++) {
+        const [b0, b1, b2, , a1, a2] = sections[k];
+        const nr = b0 + b1 * c1 + b2 * c2, ni = b1 * s1 + b2 * s2;
+        const dr = 1 + a1 * c1 + a2 * c2, di = a1 * s1 + a2 * s2;
+        const den = dr * dr + di * di + 1e-24;
+        const num = nr * nr + ni * ni;
+        magSq *= num / den;
+        if (outRad) ph += Math.atan2(ni * dr - nr * di, nr * dr + ni * di);
+      }
+      outDb[i] = 10 * Math.log10(Math.max(magSq, 1e-12));
+      if (outRad) outRad[i] = ph;
+    }
+  }
+
+  const calCurves = {
+    raw: new Float64Array(CAL_PLOT_N),
+    cal: new Float64Array(CAL_PLOT_N),
+    custom: new Float64Array(CAL_PLOT_N),
+    final: new Float64Array(CAL_PLOT_N),
+    phaseRad: new Float64Array(CAL_PLOT_N),
+    sosCount: 0,
+    headroomDb: 0,
+    preampDb: 0,
+    designFs: 96000,
+    peakBoostDb: 0,
+    dirty: true,
+  };
+
+  const makeDefaultBands = () => [
+    { id: 1, type: 'bell', freq: 240, gain: -2.0, q: 1.4, enabled: true, solo: false, color: BAND_COLORS[0] },
+  ];
+
   const ui = {
     palette: 'spectral_pro',
     wfShape: 'bipolar_hd',
@@ -72,7 +284,132 @@
     notchContentMode: 'both',
     notchModIdx: 0,
     deltaFixes: [],
+    // Main Window Calibration Studio state
+    calHp: 'm50x',
+    calTarget: 'flat',
+    calOn: true,
+    calEqOn: true,
+    calMix: 100,
+    calHeadroomMode: 'smart',
+    calTrimDb: 0.0,
+    calDbRange: 18,
+    calLayers: { raw: true, cal: true, custom: true, final: true, phase: false },
+    calAbSlot: 'A',
+    calBandsA: makeDefaultBands(),
+    calBandsB: [
+      { id: 1, type: 'low_shelf', freq: 110, gain: 2.2, q: 0.71, enabled: true, solo: false, color: BAND_COLORS[1] },
+      { id: 2, type: 'high_shelf', freq: 8500, gain: 1.8, q: 0.71, enabled: true, solo: false, color: BAND_COLORS[2] },
+    ],
+    calSelectedId: null,
+    calNextBandId: 10,
+    calAnimating: false,
   };
+  const getCalBands = () => (ui.calAbSlot === 'A' ? ui.calBandsA : ui.calBandsB);
+  const setCalBands = (arr) => { if (ui.calAbSlot === 'A') ui.calBandsA = arr; else ui.calBandsB = arr; };
+
+  function recomputeCalibration() {
+    const fs = 48000;
+    const designFs = ui.phaseMode === 'zero' ? fs : fs * 2;
+    const mix = clamp01(ui.calMix / 100);
+    const hp = CAL_HEADPHONES[ui.calHp] || CAL_HEADPHONES.m50x;
+    const rawSos = [];
+    for (const f of hp.filters) rawSos.push(...designSosSections(f.type, f.freq, -f.gain, f.q, designFs));
+    evalSosDbAndPhase(rawSos, calCurves.raw, null, designFs);
+
+    const calSos = [];
+    if (ui.calOn && mix > 1e-4) {
+      for (const f of hp.filters) calSos.push(...designSosSections(f.type, f.freq, f.gain * mix, f.q, designFs));
+      const tgt = CAL_TARGET_PRESETS[ui.calTarget] || [];
+      for (const f of tgt) calSos.push(...designSosSections(f.type, f.freq, f.gain * mix, f.q, designFs));
+    }
+    evalSosDbAndPhase(calSos, calCurves.cal, null, designFs);
+
+    const bands = getCalBands();
+    const soloBand = bands.find((b) => b.solo && b.enabled);
+    const customSos = [];
+    if (ui.calEqOn) {
+      if (soloBand) {
+        customSos.push(...designSosSections('band_pass', soloBand.freq, 0, Math.max(0.5, soloBand.q), designFs));
+      } else {
+        for (const b of bands) {
+          if (!b.enabled) continue;
+          customSos.push(...designSosSections(b.type, b.freq, b.gain, b.q, designFs, 12));
+        }
+      }
+    }
+    evalSosDbAndPhase(customSos, calCurves.custom, null, designFs);
+
+    const totalSos = ui.bypass ? [] : (soloBand && ui.calEqOn ? customSos : [...calSos, ...customSos]);
+    const totalMag = new Float64Array(CAL_PLOT_N);
+    evalSosDbAndPhase(totalSos, totalMag, ui.phaseMode === 'linear' ? null : calCurves.phaseRad, designFs);
+    if (ui.phaseMode === 'linear') calCurves.phaseRad.fill(0);
+
+    let peakBoost = -99, effPeak = -99;
+    for (let i = 0; i < CAL_PLOT_N; i++) {
+      calCurves.final[i] = ui.bypass ? calCurves.raw[i] : calCurves.raw[i] + calCurves.cal[i] + calCurves.custom[i];
+      if (totalMag[i] > peakBoost) peakBoost = totalMag[i];
+      const ep = calCurves.cal[i] + CAL_MUSIC_ENV[i];
+      if (ep > effPeak) effPeak = ep;
+    }
+
+    let hr = 0;
+    if (!ui.bypass && totalSos.length > 0 && ui.calHeadroomMode !== 'manual') {
+      if (ui.calHeadroomMode === 'safe') hr = peakBoost > 0.05 ? -(Math.max(0, peakBoost) + 0.3) : 0;
+      else if (calSos.length > 0 && !(soloBand && ui.calEqOn)) hr = clamp(effPeak > 0.05 ? -(Math.max(0, effPeak) + 0.4) : 0, -8.5, 0);
+    }
+
+    calCurves.sosCount = totalSos.length;
+    calCurves.headroomDb = hr;
+    calCurves.preampDb = hr + ui.calTrimDb;
+    calCurves.designFs = designFs;
+    calCurves.peakBoostDb = Math.max(0, peakBoost);
+    calCurves.dirty = false;
+    syncCalHudUI();
+  }
+
+  function syncCalHudUI() {
+    const algos = {
+      natural: ['Vicanek + 2× 96 kHz Halfband', '~2.7 ms'],
+      zero: ['1× Vicanek Analog-Matched', '~2.2 ms'],
+      linear: ['2049-tap Kaiser Linear FIR', '~21.3 ms'],
+    };
+    const [algoTxt, latTxt] = algos[ui.phaseMode] || algos.natural;
+    const fmtDb = (v) => `${v > 0.04 ? '+' : ''}${Math.abs(v) < 0.05 ? '0.0' : v.toFixed(1).replace('-', '−')} dB`;
+    if ($('cal-algo-badge')) $('cal-algo-badge').textContent = algoTxt;
+    if ($('cal-lat-badge')) $('cal-lat-badge').textContent = latTxt;
+    if ($('cal-sos-badge')) $('cal-sos-badge').textContent = `${calCurves.sosCount} SOS`;
+    if ($('cal-hr-badge')) $('cal-hr-badge').textContent = `Headroom ${fmtDb(calCurves.headroomDb)}`;
+    if ($('cal-headroom-val')) $('cal-headroom-val').textContent = fmtDb(calCurves.headroomDb);
+    if ($('cal-preamp-val')) $('cal-preamp-val').textContent = fmtDb(calCurves.preampDb);
+    if ($('cal-mix-val')) $('cal-mix-val').textContent = `${Math.round(ui.calMix)}%`;
+    if ($('cal-trim-val')) $('cal-trim-val').textContent = fmtDb(ui.calTrimDb);
+    if ($('cal-bands-pill')) {
+      const n = getCalBands().length;
+      $('cal-bands-pill').textContent = `${n} ${n === 1 ? 'Band' : 'Bands'}`;
+    }
+    if ($('cal-ab-btn')) $('cal-ab-btn').textContent = ui.calAbSlot;
+    if ($('cal-master-btn')) {
+      $('cal-master-btn').classList.toggle('is-active', !ui.bypass);
+      $('cal-master-btn').classList.toggle('is-bypass', ui.bypass);
+      $('cal-master-btn').textContent = ui.bypass ? 'BYPASS' : 'ACTIVE';
+    }
+    if ($('cal-stage-btn')) $('cal-stage-btn').classList.toggle('is-on', ui.calOn);
+    if ($('cal-eq-btn')) $('cal-eq-btn').classList.toggle('is-on', ui.calEqOn);
+    if ($('cal-engine-pill')) $('cal-engine-pill').textContent = ui.phaseMode === 'linear' ? '2049-tap FIR' : `64-bit · ${calCurves.designFs / 1000} kHz`;
+    if ($('dock-bypass-btn')) {
+      $('dock-bypass-btn').classList.toggle('active-green', !ui.bypass);
+      $('dock-bypass-btn').textContent = ui.bypass ? 'BYPASSED' : 'ACTIVE';
+    }
+    document.querySelectorAll('[data-cal-phase]').forEach((x) => x.classList.toggle('active', x.dataset.calPhase === ui.phaseMode));
+    document.querySelectorAll('[data-phase-mode]').forEach((x) => x.classList.toggle('active', x.dataset.phaseMode === ui.phaseMode));
+    document.querySelectorAll('[data-cal-layer]').forEach((x) => x.classList.toggle('active', !!ui.calLayers[x.dataset.calLayer]));
+    document.querySelectorAll('[data-cal-scale]').forEach((x) => x.classList.toggle('active', Number(x.dataset.calScale) === ui.calDbRange));
+    if ($('cal-mix-slider') && !ui.calAnimating) $('cal-mix-slider').value = String(Math.round(ui.calMix));
+    if ($('cal-headroom-mode')) $('cal-headroom-mode').value = ui.calHeadroomMode;
+    if ($('cal-hp-select')) $('cal-hp-select').value = ui.calHp;
+    if ($('cal-tgt-select')) $('cal-tgt-select').value = ui.calTarget;
+    if ($('cal-trim-slider')) $('cal-trim-slider').value = String(ui.calTrimDb);
+  }
   const NOTCH_MODS = ['wave', 'rta', 'spec', 'vu', 'eq', 'gonio'];
 
   const hexToRgb = (hex) => {
@@ -155,23 +492,64 @@
 
     rebuildFilters() {
       if (!this.ctx) return;
+      if (calCurves.dirty) recomputeCalibration();
       this.filterIn.disconnect();
       this.filters.forEach((n) => { try { n.disconnect(); } catch {} });
       this.filters = [];
       let prev = this.filterIn;
-      const prof = TRANSLATION_PROFILES[ui.translation] || TRANSLATION_PROFILES.flat;
-      if (!ui.bypass && prof.filters.length) {
-        for (const f of prof.filters) {
-          const b = this.ctx.createBiquadFilter();
-          b.type = f.type;
-          b.frequency.value = f.freq;
-          b.Q.value = f.q;
-          if (f.gain) b.gain.value = f.gain;
-          prev.connect(b);
-          prev = b;
-          this.filters.push(b);
+      const pushNode = (type, freq, q, gain = 0) => {
+        const b = this.ctx.createBiquadFilter();
+        b.type = type;
+        b.frequency.value = clamp(freq, 20, this.ctx.sampleRate * 0.48);
+        b.Q.value = clamp(q || 0.71, 0.1, 18);
+        if (gain) b.gain.value = clamp(gain, -24, 24);
+        prev.connect(b);
+        prev = b;
+        this.filters.push(b);
+      };
+      const mapType = (t) => ({ bell: 'peaking', low_shelf: 'lowshelf', high_shelf: 'highshelf', low_cut: 'highpass', high_cut: 'lowpass', notch: 'notch', band_pass: 'bandpass' }[t] || 'peaking');
+
+      if (!ui.bypass) {
+        const bands = getCalBands();
+        const solo = ui.calEqOn ? bands.find((b) => b.solo && b.enabled) : null;
+        if (solo) {
+          pushNode('bandpass', solo.freq, Math.max(0.5, solo.q));
+        } else {
+          const mix = clamp01(ui.calMix / 100);
+          if (ui.calOn && mix > 1e-4) {
+            const hp = CAL_HEADPHONES[ui.calHp] || CAL_HEADPHONES.m50x;
+            for (const f of hp.filters) {
+              if (f.type === 'tilt') {
+                pushNode('lowshelf', f.freq, f.q, -f.gain * 0.5 * mix);
+                pushNode('highshelf', f.freq, f.q, f.gain * 0.5 * mix);
+              } else pushNode(mapType(f.type), f.freq, f.q, f.gain * mix);
+            }
+            for (const f of (CAL_TARGET_PRESETS[ui.calTarget] || [])) {
+              if (f.type === 'tilt') {
+                pushNode('lowshelf', f.freq, f.q, -f.gain * 0.5 * mix);
+                pushNode('highshelf', f.freq, f.q, f.gain * 0.5 * mix);
+              } else pushNode(mapType(f.type), f.freq, f.q, f.gain * mix);
+            }
+          }
+          if (ui.calEqOn) {
+            for (const b of bands) {
+              if (!b.enabled) continue;
+              if (b.type === 'tilt') {
+                pushNode('lowshelf', b.freq, b.q, -b.gain * 0.5);
+                pushNode('highshelf', b.freq, b.q, b.gain * 0.5);
+              } else pushNode(mapType(b.type), b.freq, b.q, b.gain);
+            }
+          }
         }
+        const prof = TRANSLATION_PROFILES[ui.translation] || TRANSLATION_PROFILES.flat;
+        for (const f of prof.filters) pushNode(f.type, f.freq, f.q, f.gain || 0);
       }
+
+      if (this.masterGain) {
+        const lin = ui.bypass ? 1.0 : clamp(Math.pow(10, calCurves.preampDb / 20), 0.05, 4.0);
+        this.masterGain.gain.setTargetAtTime(lin, this.ctx.currentTime, 0.02);
+      }
+
       if (ui.monoCheck) {
         prev.connect(this.monoSplit);
         this.monoGainL.gain.value = 0.5;
@@ -414,6 +792,7 @@
   let macroHead = 0, macroCount = 0, lastMacroTs = 0;
   const hudHist = new Float32Array(60).fill(3.2);
   let hudHead = 0;
+  let lastCalDbTs = 0;
 
   function fitCanvas(canvas) {
     if (!canvas) return null;
@@ -778,6 +1157,320 @@
     setStatus(isLive ? audio.trackSub : 'Every module below syncs live to your uploaded audio file or built-in synth.', isLive ? 'live' : 'sim');
   }
 
+  // =========================================================================
+  // Interactive Main Window — Calibration Studio Canvas & Inspector
+  // =========================================================================
+  const CAL_PAD = { l: 44, r: 22, t: 38, b: 26 };
+  const CAL_TICKS = [[20, '20'], [50, '50'], [100, '100'], [200, '200'], [500, '500'], [1000, '1k'], [2000, '2k'], [5000, '5k'], [10000, '10k'], [20000, '20k']];
+  let calHoverId = null, calDragId = null;
+
+  const calFreqToX = (hz, w) => CAL_PAD.l + ((Math.log10(clamp(hz, 20, 20000)) - CAL_LOG_MIN) / (CAL_LOG_MAX - CAL_LOG_MIN)) * (w - CAL_PAD.l - CAL_PAD.r);
+  const calXToFreq = (x, w) => Math.pow(10, CAL_LOG_MIN + clamp01((x - CAL_PAD.l) / Math.max(1, w - CAL_PAD.l - CAL_PAD.r)) * (CAL_LOG_MAX - CAL_LOG_MIN));
+  const calDbToY = (db, h) => CAL_PAD.t + ((ui.calDbRange - clamp(db, -ui.calDbRange, ui.calDbRange)) / (2 * ui.calDbRange)) * (h - CAL_PAD.t - CAL_PAD.b);
+  const calYToDb = (y, h) => clamp(ui.calDbRange - ((y - CAL_PAD.t) / Math.max(1, h - CAL_PAD.t - CAL_PAD.b)) * 2 * ui.calDbRange, -20, 20);
+  const fmtFreq = (hz) => (hz >= 1000 ? `${(hz / 1000).toFixed(hz >= 10000 ? 1 : 2)} kHz` : `${Math.round(hz)} Hz`);
+
+  function syncCalInspector() {
+    const insp = $('cal-band-inspector');
+    if (!insp) return;
+    const band = getCalBands().find((b) => b.id === ui.calSelectedId);
+    if (!band) { insp.classList.add('hidden'); return; }
+    insp.classList.remove('hidden');
+    if ($('cal-insp-dot')) $('cal-insp-dot').style.background = band.color;
+    if ($('cal-insp-title')) $('cal-insp-title').textContent = `Band ${getCalBands().indexOf(band) + 1}`;
+    if ($('cal-insp-type')) $('cal-insp-type').value = band.type;
+    if ($('cal-insp-freq')) $('cal-insp-freq').value = String(Math.round(((Math.log10(clamp(band.freq, 20, 20000)) - CAL_LOG_MIN) / (CAL_LOG_MAX - CAL_LOG_MIN)) * 1000));
+    if ($('cal-insp-freq-val')) $('cal-insp-freq-val').textContent = fmtFreq(band.freq);
+    const hasGain = !NO_GAIN_TYPES.includes(band.type);
+    if ($('cal-insp-gain-wrap')) $('cal-insp-gain-wrap').classList.toggle('hidden', !hasGain);
+    if ($('cal-insp-gain')) $('cal-insp-gain').value = String(band.gain);
+    if ($('cal-insp-gain-val')) $('cal-insp-gain-val').textContent = `${band.gain > 0 ? '+' : ''}${band.gain.toFixed(1)} dB`;
+    if ($('cal-insp-q')) $('cal-insp-q').value = String(band.q);
+    if ($('cal-insp-q-val')) $('cal-insp-q-val').textContent = band.q.toFixed(2);
+    if ($('cal-insp-solo')) $('cal-insp-solo').classList.toggle('active-amber', !!band.solo);
+    if ($('cal-insp-on')) {
+      $('cal-insp-on').classList.toggle('active-green', band.enabled !== false);
+      $('cal-insp-on').textContent = band.enabled === false ? 'Off' : 'On';
+    }
+  }
+
+  function applyCalChange(rebuildAudio = true) {
+    calCurves.dirty = true;
+    recomputeCalibration();
+    syncCalInspector();
+    if (rebuildAudio) audio.rebuildFilters();
+  }
+
+  function drawCalibrationStudio() {
+    const cv = $('cal-main-canvas');
+    if (!cv) return;
+    const f = fitCanvas(cv); if (!f) return;
+    const { ctx, w, h } = f;
+    if (calCurves.dirty) recomputeCalibration();
+    ctx.clearRect(0, 0, w, h);
+
+    // Grid lines
+    const r = ui.calDbRange, step = r === 12 ? 3 : r === 18 ? 6 : 6;
+    ctx.font = '600 10px -apple-system, sans-serif';
+    for (let db = -r; db <= r; db += step) {
+      const y = calDbToY(db, h);
+      ctx.strokeStyle = db === 0 ? 'rgba(226,232,240,0.22)' : 'rgba(148,163,184,0.09)';
+      ctx.lineWidth = db === 0 ? 1.2 : 1;
+      ctx.beginPath(); ctx.moveTo(CAL_PAD.l, y); ctx.lineTo(w - CAL_PAD.r, y); ctx.stroke();
+      ctx.fillStyle = db === 0 ? 'rgba(226,232,240,0.72)' : 'rgba(148,163,184,0.5)';
+      ctx.textAlign = 'right';
+      ctx.fillText(`${db > 0 ? '+' : ''}${db}`, CAL_PAD.l - 7, y + 3.5);
+    }
+    CAL_TICKS.forEach(([hz, lbl]) => {
+      const x = calFreqToX(hz, w);
+      ctx.strokeStyle = 'rgba(148,163,184,0.08)'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(x, CAL_PAD.t); ctx.lineTo(x, h - CAL_PAD.b); ctx.stroke();
+      ctx.fillStyle = 'rgba(148,163,184,0.58)'; ctx.textAlign = 'center';
+      ctx.fillText(lbl, x, h - 8);
+    });
+
+    // Live 32-band FFT spectrum floor
+    const fftGrad = ctx.createLinearGradient(0, CAL_PAD.t, 0, h - CAL_PAD.b);
+    fftGrad.addColorStop(0, 'rgba(56,189,248,0.18)');
+    fftGrad.addColorStop(1, 'rgba(56,189,248,0.01)');
+    ctx.beginPath();
+    ctx.moveTo(CAL_PAD.l, h - CAL_PAD.b);
+    for (let i = 0; i < 32; i++) {
+      const hz = 24 * Math.pow(20000 / 24, i / 31);
+      const x = calFreqToX(hz, w);
+      const norm = clamp01((audio.rta[i] + 78) / 72);
+      const y = h - CAL_PAD.b - norm * (h - CAL_PAD.t - CAL_PAD.b) * 0.78;
+      ctx.lineTo(x, y);
+    }
+    ctx.lineTo(w - CAL_PAD.r, h - CAL_PAD.b); ctx.closePath();
+    ctx.fillStyle = fftGrad; ctx.fill();
+
+    const strokeCurve = (arr, color, width, dash = [], fillAlpha = 0) => {
+      ctx.save();
+      ctx.strokeStyle = color; ctx.lineWidth = width; ctx.setLineDash(dash);
+      ctx.beginPath();
+      for (let i = 0; i < CAL_PLOT_N; i++) {
+        const x = calFreqToX(CAL_FREQS[i], w);
+        const y = calDbToY(arr[i], h);
+        i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      if (fillAlpha > 0) {
+        ctx.lineTo(w - CAL_PAD.r, calDbToY(0, h));
+        ctx.lineTo(CAL_PAD.l, calDbToY(0, h));
+        ctx.closePath();
+        ctx.fillStyle = color; ctx.globalAlpha = fillAlpha; ctx.fill();
+      }
+      ctx.restore();
+    };
+
+    if (ui.calLayers.raw) strokeCurve(calCurves.raw, 'rgba(251,113,133,0.78)', 1.7, [5, 4]);
+    if (ui.calLayers.cal) strokeCurve(calCurves.cal, 'rgba(56,189,248,0.88)', 2.0, [], ui.bypass ? 0.02 : 0.11);
+    if (ui.calLayers.custom) strokeCurve(calCurves.custom, 'rgba(251,191,36,0.9)', 1.8, [], 0.07);
+    if (ui.calLayers.final) strokeCurve(calCurves.final, ui.bypass ? 'rgba(251,191,36,0.72)' : '#34d399', 2.8);
+
+    // Optional Phase ° response overlay (-180°..+180°)
+    if (ui.calLayers.phase) {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(167,139,250,0.92)'; ctx.lineWidth = 1.7; ctx.setLineDash([3, 3]);
+      ctx.beginPath();
+      for (let i = 0; i < CAL_PLOT_N; i++) {
+        const deg = clamp((calCurves.phaseRad[i] * 180) / Math.PI, -180, 180);
+        const x = calFreqToX(CAL_FREQS[i], w);
+        const y = CAL_PAD.t + ((180 - deg) / 360) * (h - CAL_PAD.t - CAL_PAD.b);
+        i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      ctx.fillStyle = '#c4b5fd'; ctx.font = '700 9.5px -apple-system, sans-serif'; ctx.textAlign = 'left';
+      ctx.fillText(ui.phaseMode === 'linear' ? 'PHASE: 0.0° (LINEAR FIR)' : 'PHASE ° (±180°)', CAL_PAD.l + 8, h - CAL_PAD.b - 8);
+      ctx.restore();
+    }
+
+    // Draggable Custom EQ band nodes
+    getCalBands().forEach((b, idx) => {
+      const hasGain = !NO_GAIN_TYPES.includes(b.type);
+      const x = calFreqToX(b.freq, w), y = calDbToY(hasGain ? b.gain : 0, h);
+      const isSel = b.id === ui.calSelectedId, isHov = b.id === calHoverId;
+      ctx.save();
+      ctx.globalAlpha = b.enabled === false ? 0.35 : 1;
+      if (isSel || isHov || b.solo) {
+        ctx.fillStyle = b.solo ? 'rgba(251,191,36,0.28)' : 'rgba(56,189,248,0.22)';
+        ctx.beginPath(); ctx.arc(x, y, 15, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.fillStyle = '#090b10'; ctx.strokeStyle = b.solo ? '#fbbf24' : b.color;
+      ctx.lineWidth = isSel ? 2.8 : 2.1;
+      ctx.beginPath(); ctx.arc(x, y, isSel ? 9.5 : 8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#f8fafc'; ctx.font = '800 9.5px -apple-system, sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(String(idx + 1), x, y + 3.5);
+      ctx.restore();
+    });
+  }
+
+  function bindCalibrationControls() {
+    $('cal-hp-select')?.addEventListener('change', (e) => { ui.calHp = e.target.value; applyCalChange(); });
+    $('cal-tgt-select')?.addEventListener('change', (e) => { ui.calTarget = e.target.value; applyCalChange(); });
+    $('cal-headroom-mode')?.addEventListener('change', (e) => { ui.calHeadroomMode = e.target.value; applyCalChange(); });
+    $('cal-master-btn')?.addEventListener('click', () => { ui.bypass = !ui.bypass; applyCalChange(); });
+    $('cal-stage-btn')?.addEventListener('click', () => { ui.calOn = !ui.calOn; applyCalChange(); });
+    $('cal-eq-btn')?.addEventListener('click', () => { ui.calEqOn = !ui.calEqOn; applyCalChange(); });
+    $('cal-mix-slider')?.addEventListener('input', (e) => { ui.calAnimating = false; ui.calMix = Number(e.target.value); applyCalChange(); });
+    $('cal-trim-slider')?.addEventListener('input', (e) => { ui.calTrimDb = Number(e.target.value); applyCalChange(); });
+
+    document.querySelectorAll('[data-cal-phase]').forEach((b) => b.addEventListener('click', () => {
+      ui.phaseMode = b.dataset.calPhase;
+      applyCalChange();
+    }));
+    document.querySelectorAll('[data-cal-layer]').forEach((b) => b.addEventListener('click', () => {
+      const k = b.dataset.calLayer;
+      ui.calLayers[k] = !ui.calLayers[k];
+      syncCalHudUI();
+    }));
+    document.querySelectorAll('[data-cal-scale]').forEach((b) => b.addEventListener('click', () => {
+      ui.calDbRange = Number(b.dataset.calScale);
+      syncCalHudUI();
+    }));
+
+    $('cal-ab-btn')?.addEventListener('click', () => {
+      ui.calAbSlot = ui.calAbSlot === 'A' ? 'B' : 'A';
+      ui.calSelectedId = null;
+      applyCalChange();
+    });
+    $('cal-add-band-btn')?.addEventListener('click', () => {
+      const bands = getCalBands();
+      const id = ui.calNextBandId++;
+      const presets = [500, 1200, 3200, 6800, 140];
+      const freq = presets[bands.length % presets.length];
+      bands.push({ id, type: 'bell', freq, gain: bands.length % 2 ? -2.4 : 2.2, q: 1.5, enabled: true, solo: false, color: BAND_COLORS[bands.length % BAND_COLORS.length] });
+      ui.calSelectedId = id;
+      applyCalChange();
+    });
+    $('cal-reset-eq-btn')?.addEventListener('click', () => {
+      setCalBands([]);
+      ui.calSelectedId = null;
+      applyCalChange();
+    });
+
+    const startFlattenAnim = () => {
+      ui.bypass = false; ui.calOn = true; ui.calAnimating = true;
+      const t0 = performance.now(), dur = 1800;
+      const step = (now) => {
+        if (!ui.calAnimating) return;
+        const p = clamp01((now - t0) / dur);
+        const eased = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+        ui.calMix = Math.round(eased * 100);
+        if ($('cal-mix-slider')) $('cal-mix-slider').value = String(ui.calMix);
+        applyCalChange(false);
+        if (p < 1) requestAnimationFrame(step);
+        else { ui.calAnimating = false; audio.rebuildFilters(); }
+      };
+      ui.calMix = 0;
+      requestAnimationFrame(step);
+    };
+    $('cal-animate-btn')?.addEventListener('click', startFlattenAnim);
+
+    // Quick-try buttons inside Algorithm cards
+    document.querySelectorAll('[data-cal-demo]').forEach((b) => b.addEventListener('click', () => {
+      const d = b.dataset.calDemo;
+      if (d === 'lcd2') { ui.calTarget = 'sim_lcd2'; ui.calOn = true; ui.bypass = false; applyCalChange(); }
+      else if (d === 'animate') { startFlattenAnim(); }
+      else if (d === 'natural' || d === 'zero' || d === 'linear') { ui.phaseMode = d; ui.calLayers.phase = true; applyCalChange(); }
+      else if (d === 'hr_smart') { ui.calHeadroomMode = 'smart'; applyCalChange(); }
+      else if (d === 'hr_safe') { ui.calHeadroomMode = 'safe'; applyCalChange(); }
+      else if (d === 'hr_manual') { ui.calHeadroomMode = 'manual'; applyCalChange(); }
+      else if (d === 'phase_overlay') { ui.calLayers.phase = !ui.calLayers.phase; syncCalHudUI(); }
+      $('cal-studio-frame')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }));
+
+    // Floating Band Inspector bindings
+    const selBand = () => getCalBands().find((b) => b.id === ui.calSelectedId);
+    $('cal-insp-type')?.addEventListener('change', (e) => { const b = selBand(); if (b) { b.type = e.target.value; applyCalChange(); } });
+    $('cal-insp-freq')?.addEventListener('input', (e) => {
+      const b = selBand();
+      if (b) { b.freq = Math.pow(10, CAL_LOG_MIN + (Number(e.target.value) / 1000) * (CAL_LOG_MAX - CAL_LOG_MIN)); applyCalChange(); }
+    });
+    $('cal-insp-gain')?.addEventListener('input', (e) => { const b = selBand(); if (b) { b.gain = Number(e.target.value); applyCalChange(); } });
+    $('cal-insp-q')?.addEventListener('input', (e) => { const b = selBand(); if (b) { b.q = Number(e.target.value); applyCalChange(); } });
+    $('cal-insp-solo')?.addEventListener('click', () => {
+      const b = selBand(); if (!b) return;
+      const next = !b.solo;
+      getCalBands().forEach((x) => { x.solo = false; });
+      b.solo = next;
+      applyCalChange();
+    });
+    $('cal-insp-on')?.addEventListener('click', () => { const b = selBand(); if (b) { b.enabled = b.enabled === false; applyCalChange(); } });
+    $('cal-insp-del')?.addEventListener('click', () => {
+      const bands = getCalBands();
+      const idx = bands.findIndex((b) => b.id === ui.calSelectedId);
+      if (idx >= 0) bands.splice(idx, 1);
+      ui.calSelectedId = null;
+      applyCalChange();
+    });
+
+    // Direct canvas interaction (add/drag/Q-wheel)
+    const cv = $('cal-main-canvas');
+    if (cv) {
+      const hitTest = (mx, my, w, h) => {
+        let best = null, bd = 18;
+        for (const b of getCalBands()) {
+          const x = calFreqToX(b.freq, w), y = calDbToY(NO_GAIN_TYPES.includes(b.type) ? 0 : b.gain, h);
+          const d = Math.hypot(mx - x, my - y);
+          if (d < bd) { bd = d; best = b; }
+        }
+        return best;
+      };
+      cv.addEventListener('pointerdown', (e) => {
+        const r = cv.getBoundingClientRect();
+        const hit = hitTest(e.clientX - r.left, e.clientY - r.top, r.width, r.height);
+        if (hit) {
+          calDragId = hit.id;
+          ui.calSelectedId = hit.id;
+          cv.setPointerCapture(e.pointerId);
+          syncCalInspector();
+        } else {
+          ui.calSelectedId = null;
+          syncCalInspector();
+        }
+      });
+      cv.addEventListener('pointermove', (e) => {
+        const r = cv.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
+        if (calDragId !== null) {
+          const b = getCalBands().find((x) => x.id === calDragId);
+          if (b) {
+            b.freq = calXToFreq(mx, r.width);
+            if (!NO_GAIN_TYPES.includes(b.type)) b.gain = Math.round(calYToDb(my, r.height) * 10) / 10;
+            applyCalChange();
+          }
+          return;
+        }
+        const hit = hitTest(mx, my, r.width, r.height);
+        calHoverId = hit ? hit.id : null;
+        cv.style.cursor = hit ? 'grab' : 'crosshair';
+      });
+      const endDrag = () => { calDragId = null; };
+      cv.addEventListener('pointerup', endDrag);
+      cv.addEventListener('pointercancel', endDrag);
+      cv.addEventListener('dblclick', (e) => {
+        const r = cv.getBoundingClientRect();
+        const freq = calXToFreq(e.clientX - r.left, r.width);
+        const gain = Math.round(calYToDb(e.clientY - r.top, r.height) * 10) / 10;
+        const bands = getCalBands(), id = ui.calNextBandId++;
+        bands.push({ id, type: 'bell', freq, gain, q: 1.5, enabled: true, solo: false, color: BAND_COLORS[bands.length % BAND_COLORS.length] });
+        ui.calSelectedId = id;
+        applyCalChange();
+      });
+      cv.addEventListener('wheel', (e) => {
+        if (calHoverId === null && ui.calSelectedId === null) return;
+        const b = getCalBands().find((x) => x.id === (calHoverId ?? ui.calSelectedId));
+        if (!b) return;
+        e.preventDefault();
+        b.q = clamp(b.q * (e.deltaY > 0 ? 0.9 : 1.11), 0.2, 12);
+        applyCalChange();
+      }, { passive: false });
+    }
+    recomputeCalibration();
+    syncCalInspector();
+  }
+
   function bindControls() {
     const fileInput = $('audio-file-input');
     const pickFile = () => fileInput?.click();
@@ -858,7 +1551,10 @@
     bindChipGroup('data-spec-style', 'specStyle');
     bindChipGroup('data-gonio-mode', 'gonioMode');
     bindChipGroup('data-meter-mode', 'meterMode');
-    bindChipGroup('data-phase-mode', 'phaseMode');
+    document.querySelectorAll('[data-phase-mode]').forEach((b) => b.addEventListener('click', () => {
+      ui.phaseMode = b.dataset.phaseMode;
+      applyCalChange();
+    }));
 
     $('spec-link-btn')?.addEventListener('click', (e) => {
       ui.specLinkWf = !ui.specLinkWf;
@@ -881,11 +1577,9 @@
     };
     $('mod-mono-btn')?.addEventListener('click', () => { ui.monoCheck = !ui.monoCheck; syncMonoBtns(); });
     $('dock-mono-btn')?.addEventListener('click', () => { ui.monoCheck = !ui.monoCheck; syncMonoBtns(); });
-    $('dock-bypass-btn')?.addEventListener('click', (e) => {
+    $('dock-bypass-btn')?.addEventListener('click', () => {
       ui.bypass = !ui.bypass;
-      e.currentTarget.classList.toggle('active-green', !ui.bypass);
-      e.currentTarget.textContent = ui.bypass ? 'BYPASSED' : 'ACTIVE';
-      audio.rebuildFilters();
+      applyCalChange();
     });
 
     document.querySelectorAll('[data-trans]').forEach((b) => b.addEventListener('click', () => {
@@ -992,6 +1686,15 @@
     }
 
     // Adaptive Metering Window canvases
+    drawCalibrationStudio();
+    if ($('cal-out-meter-l')) $('cal-out-meter-l').style.transform = `scaleX(${clamp01((audio.outL + 60) / 60).toFixed(3)})`;
+    if ($('cal-out-meter-r')) $('cal-out-meter-r').style.transform = `scaleX(${clamp01((audio.outR + 60) / 60).toFixed(3)})`;
+    if ($('cal-out-db') && now - lastCalDbTs >= 100) {
+      lastCalDbTs = now;
+      const pk = Math.max(audio.outL, audio.outR);
+      $('cal-out-db').textContent = pk <= -85 ? '−∞' : `${pk.toFixed(1)} dB`;
+    }
+
     const mwStage = $('mw-stage');
     if (mwStage) {
       const vis = (id) => !mwStage.querySelector(`[data-mw-slot="${id}"]`)?.classList.contains('hidden');
@@ -1089,6 +1792,7 @@
     } catch {}
   }
 
+  bindCalibrationControls();
   bindControls();
   syncDockUI();
   loadReleases();

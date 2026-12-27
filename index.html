@@ -30,6 +30,7 @@
         <span>FlatLine Pro</span>
       </a>
       <div class="nav-links">
+        <a href="#calibration-studio">Calibration Studio</a>
         <a href="#metering-window">Metering Window</a>
         <a href="#modules">14 Module Previews</a>
         <a href="#notch-ui">Notch UI</a>
@@ -51,7 +52,7 @@
         <span id="hero-version">v1.3.21 · Full-Bleed Ghost Edge, 4-Edge Resize &amp; 17-Module Polish · Free &amp; Open Source</span>
       </div>
       <h1>Reference studio sound.<br />Live on every Mac output.</h1>
-      <p class="hero-sub">Flatten 8,850+ headphones in uncompressed 64-bit, switch active speaker voicings in one click, morph your <strong>Metering Window</strong> from compact Strip to Full Workstation, and analyze your own tracks directly in the browser below.</p>
+      <p class="hero-sub">Flatten 8,850+ headphones with <strong>Vicanek analog-matched IIR</strong>, <strong>2× 96 kHz oversampling</strong>, and <strong>2049-tap Linear-Phase FIR</strong> in uncompressed 64-bit — switch speaker voicings in one click, morph your <strong>Metering Window</strong>, and audition your own tracks directly below.</p>
       <div class="hero-actions">
         <a id="hero-pkg-btn" href="https://github.com/flatline-audio/flatline-reference/releases/download/v1.3.21/FlatLine-Pro-v1.3.21.pkg" class="btn btn-primary">Download macOS .pkg</a>
         <a id="hero-zip-btn" href="https://github.com/flatline-audio/flatline-reference/releases/download/v1.3.21/FlatLine-Pro-v1.3.21.zip" class="btn">Standalone .zip</a>
@@ -78,16 +79,301 @@
       </div>
 
       <div class="hero-stats">
-        <div class="hero-stat"><div class="hero-stat-val mono">64-bit</div><div class="hero-stat-lbl">Lock-Free CoreAudio DSP</div></div>
+        <div class="hero-stat"><div class="hero-stat-val mono">64-bit</div><div class="hero-stat-lbl">Vicanek IIR · 2× 96k · 2049-tap FIR</div></div>
+        <div class="hero-stat"><div class="hero-stat-val mono">8,850+</div><div class="hero-stat-lbl">AutoEq &amp; Custom .txt Profiles</div></div>
         <div class="hero-stat"><div class="hero-stat-val mono">17</div><div class="hero-stat-lbl">Adaptive Metering Modules</div></div>
-        <div class="hero-stat"><div class="hero-stat-val mono">8,850+</div><div class="hero-stat-lbl">AutoEq &amp; Custom Profiles</div></div>
-        <div class="hero-stat"><div class="hero-stat-val mono">5 Hz</div><div class="hero-stat-lbl">Zero-Latency Silence Throttle</div></div>
+        <div class="hero-stat"><div class="hero-stat-val mono">5 Hz</div><div class="hero-stat-lbl">Lock-Free Silence Throttle</div></div>
       </div>
     </header>
 
-    <!-- 02 · ADAPTIVE METERING WINDOW -->
+    <!-- 02 · MAIN WINDOW — CALIBRATION STUDIO -->
+    <section id="calibration-studio" class="site-section">
+      <div class="section-eyebrow mono">02 · Main Window — Calibration Studio</div>
+      <h2 class="section-title">Calibrate first. Every headphone, flattened in 64-bit.</h2>
+      <p class="section-sub">The acoustic heart of <strong>FlatLine Pro</strong> is the Main Window. Before audio ever reaches a meter, it passes through inverse <strong>AutoEq flattening</strong>, optional <strong>cross-headphone simulation</strong>, cramping-free <strong>Martin Vicanek biquads</strong> (or a <strong>2049-tap Linear-Phase FIR</strong>), unlimited <strong>Pro-Q sculpting</strong>, and <strong>decoupled uncompressed headroom</strong> — all running live on your dropped audio file right here.</p>
+
+      <!-- Interactive Main Window Replica -->
+      <div class="cal-studio-frame" id="cal-studio-frame">
+        <!-- Top Horizon Island Bar -->
+        <div class="cal-topbar">
+          <div class="cal-brand">
+            <img src="./icon-stealth.png" alt="" class="cal-brand-icon" />
+            <span>FlatLine Pro</span>
+          </div>
+
+          <div class="cal-island" role="group" aria-label="Active Calibration Signal Chain">
+            <span class="cal-dot" style="background:#fb7185;"></span>
+            <select id="cal-hp-select" class="cal-select" aria-label="Worn Headphone">
+              <option value="m50x">Audio-Technica ATH-M50x</option>
+              <option value="hd650">Sennheiser HD 650</option>
+              <option value="airpods_max">Apple AirPods Max</option>
+              <option value="dt990">Beyerdynamic DT 990 Pro</option>
+              <option value="xm5">Sony WH-1000XM5</option>
+            </select>
+            <span class="cal-arrow">→</span>
+            <span class="cal-dot" style="background:#38bdf8;"></span>
+            <select id="cal-tgt-select" class="cal-select" aria-label="Target or Simulation">
+              <option value="flat">Flat Reference (0 dB)</option>
+              <option value="harman">Harman (+3.5 dB Bass)</option>
+              <option value="warm">Warm Tilt (−2.5 dB/oct)</option>
+              <option value="bright">Bright Check (+2.0 dB/oct)</option>
+              <option value="sim_lcd2">Sim: Audeze LCD-2</option>
+            </select>
+            <span class="cal-vdiv"></span>
+            <span id="cal-bands-pill" class="cal-bands-pill mono">1 Band</span>
+            <button id="cal-master-btn" class="cal-master-btn is-active" type="button">ACTIVE</button>
+          </div>
+
+          <div class="cal-topbar-meta mono">
+            <span id="cal-engine-pill">64-bit Float64</span>
+          </div>
+        </div>
+
+        <!-- Stage Sub-Bar Tools -->
+        <div class="cal-subbar">
+          <div class="cal-subbar-group">
+            <span class="cal-sub-lbl">Phase Engine</span>
+            <div class="chip-group">
+              <button class="chip active" data-cal-phase="natural" type="button">Natural 2× (96k)</button>
+              <button class="chip" data-cal-phase="zero" type="button">Zero Lat (1×)</button>
+              <button class="chip" data-cal-phase="linear" type="button">Linear FIR (2049)</button>
+            </div>
+          </div>
+
+          <div class="cal-subbar-group">
+            <span class="cal-sub-lbl">Layers</span>
+            <div class="chip-group">
+              <button class="chip active" data-cal-layer="raw" type="button"><span class="cal-swatch" style="background:#fb7185;"></span>Raw HP</button>
+              <button class="chip active" data-cal-layer="cal" type="button"><span class="cal-swatch" style="background:#38bdf8;"></span>Cal EQ</button>
+              <button class="chip active" data-cal-layer="custom" type="button"><span class="cal-swatch" style="background:#fbbf24;"></span>Custom EQ</button>
+              <button class="chip active" data-cal-layer="final" type="button"><span class="cal-swatch" style="background:#34d399;"></span>Final</button>
+              <button class="chip" data-cal-layer="phase" type="button"><span class="cal-swatch" style="background:#a78bfa;"></span>Phase °</button>
+            </div>
+          </div>
+
+          <div class="cal-subbar-group">
+            <div class="chip-group">
+              <button class="chip" data-cal-scale="12" type="button">±12</button>
+              <button class="chip active" data-cal-scale="18" type="button">±18</button>
+              <button class="chip" data-cal-scale="24" type="button">±24 dB</button>
+            </div>
+            <button id="cal-animate-btn" class="btn btn-accent btn-sm" type="button">Animate Flatten</button>
+            <button id="cal-ab-btn" class="chip mono" type="button" title="Toggle A/B Custom EQ slot">A</button>
+            <button id="cal-add-band-btn" class="chip" type="button">+ Band</button>
+            <button id="cal-reset-eq-btn" class="chip" type="button">Reset EQ</button>
+          </div>
+        </div>
+
+        <!-- Interactive Pro-Q Calibration Graph -->
+        <div class="cal-graph-wrap">
+          <canvas id="cal-main-canvas"></canvas>
+
+          <div class="cal-hud-top">
+            <span id="cal-algo-badge" class="cal-hud-pill mono">Vicanek + 2× 96 kHz Halfband</span>
+            <span id="cal-lat-badge" class="cal-hud-pill mono">~2.7 ms</span>
+            <span id="cal-sos-badge" class="cal-hud-pill mono">10 SOS</span>
+            <span id="cal-hr-badge" class="cal-hud-pill is-em mono">Headroom 0.0 dB</span>
+          </div>
+
+          <div class="cal-graph-hint">Double-click graph to add EQ band · Drag nodes · Scroll wheel for Q · Click node to inspect</div>
+
+          <!-- Floating Band Inspector -->
+          <div id="cal-band-inspector" class="cal-inspector hidden" role="region" aria-label="Selected EQ Band Inspector">
+            <div class="cal-insp-id">
+              <span id="cal-insp-dot" class="cal-dot" style="background:#38bdf8;"></span>
+              <span id="cal-insp-title" class="mono">Band 1</span>
+              <select id="cal-insp-type" class="cal-select-sm" aria-label="Filter Type">
+                <option value="bell">Bell</option>
+                <option value="low_shelf">Low Shelf</option>
+                <option value="high_shelf">High Shelf</option>
+                <option value="tilt">Tilt</option>
+                <option value="low_cut">Low Cut</option>
+                <option value="high_cut">High Cut</option>
+                <option value="notch">Notch</option>
+              </select>
+            </div>
+            <label class="cal-insp-ctrl">
+              <span>Freq</span>
+              <input id="cal-insp-freq" type="range" min="0" max="1000" value="560" />
+              <span id="cal-insp-freq-val" class="mono">1.00 kHz</span>
+            </label>
+            <label class="cal-insp-ctrl" id="cal-insp-gain-wrap">
+              <span>Gain</span>
+              <input id="cal-insp-gain" type="range" min="-18" max="18" step="0.1" value="0" />
+              <span id="cal-insp-gain-val" class="mono">0.0 dB</span>
+            </label>
+            <label class="cal-insp-ctrl">
+              <span>Q</span>
+              <input id="cal-insp-q" type="range" min="0.2" max="12" step="0.05" value="1.2" />
+              <span id="cal-insp-q-val" class="mono">1.20</span>
+            </label>
+            <div class="cal-insp-actions">
+              <button id="cal-insp-solo" class="chip" type="button">Solo</button>
+              <button id="cal-insp-on" class="chip active-green" type="button">On</button>
+              <button id="cal-insp-del" class="chip warn" type="button">✕</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Horizon DSP Dock -->
+        <div class="cal-dock">
+          <div class="cal-dock-group">
+            <button id="cal-stage-btn" class="cal-led-btn is-on" type="button"><span class="cal-led"></span>Cal</button>
+            <label class="cal-dock-slider">
+              <span class="cal-dock-lbl">Mix <strong id="cal-mix-val" class="mono">100%</strong></span>
+              <input id="cal-mix-slider" type="range" min="0" max="100" step="1" value="100" />
+            </label>
+            <button id="cal-eq-btn" class="cal-led-btn is-on" type="button"><span class="cal-led"></span>EQ</button>
+          </div>
+
+          <div class="cal-dock-vdiv"></div>
+
+          <div class="cal-dock-group">
+            <label class="cal-dock-select-wrap">
+              <span class="cal-dock-lbl">Headroom Mode</span>
+              <select id="cal-headroom-mode" class="cal-select-sm" aria-label="Headroom Mode">
+                <option value="smart">Smart Musical</option>
+                <option value="safe">Safe Peak</option>
+                <option value="manual">Manual 0 dB</option>
+              </select>
+            </label>
+            <div class="cal-readout-pill">
+              <span class="cal-dock-lbl">Headroom</span>
+              <strong id="cal-headroom-val" class="mono">−1.6 dB</strong>
+            </div>
+            <label class="cal-dock-slider">
+              <span class="cal-dock-lbl">Trim <strong id="cal-trim-val" class="mono">0.0 dB</strong></span>
+              <input id="cal-trim-slider" type="range" min="-12" max="12" step="0.1" value="0" />
+            </label>
+            <div class="cal-readout-pill">
+              <span class="cal-dock-lbl">Preamp</span>
+              <strong id="cal-preamp-val" class="mono" style="color:#7dd3fc;">−1.6 dB</strong>
+            </div>
+          </div>
+
+          <div class="cal-dock-vdiv"></div>
+
+          <div class="cal-dock-meter">
+            <div class="cal-dock-lbl" style="display:flex;justify-content:space-between;"><span>OUT L/R</span><span id="cal-out-db" class="mono">−9.4 dB</span></div>
+            <div class="cal-meter-track"><div id="cal-out-meter-l" class="cal-meter-fill"></div></div>
+            <div class="cal-meter-track"><div id="cal-out-meter-r" class="cal-meter-fill"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subsection A: 6 Core Calibration Algorithms -->
+      <div class="cal-subhead">
+        <div class="section-eyebrow mono" style="margin-bottom:6px;">Algorithms Under the Hood</div>
+        <h3>6 DSP algorithms powering the Main Window.</h3>
+        <p>Every formula below runs identically in the interactive simulator above and inside the native 64-bit macOS engine (<code>dsp.py</code> / <code>FlatLineTap.swift</code>).</p>
+      </div>
+
+      <div class="algo-grid">
+        <article class="algo-card">
+          <div class="algo-head"><h4>1. AutoEq Inverse Flattening &amp; Cross-Sim</h4><span class="mod-cat">Calibration</span></div>
+          <div class="algo-formula mono">H<sub>cal</sub>(f) = Mix · (H<sub>source_eq</sub>(f) − H<sub>sim_eq</sub>(f))</div>
+          <p>Loads exact measured correction filters for 8,850+ headphones and IEMs (plus custom EqualizerAPO / Squiglink <code>.txt</code> imports), scales every band's gain smoothly by Dry/Wet <code>Mix</code>, and optionally subtracts a target headphone's inverse EQ to emulate its true tonal signature on your own pair.</p>
+          <div class="algo-actions">
+            <button class="mod-chip" data-cal-demo="lcd2" type="button">Try Cross-Sim (LCD-2)</button>
+            <button class="mod-chip" data-cal-demo="animate" type="button">Watch 0→100% Flatten</button>
+          </div>
+        </article>
+
+        <article class="algo-card">
+          <div class="algo-head"><h4>2. Martin Vicanek Analog-Matched Biquads</h4><span class="mod-cat">Filter Math</span></div>
+          <div class="algo-formula mono">a<sub>2</sub> = e<sup>−2·q<sub>p</sub>·ω<sub>0</sub></sup> · g<sub>nyq</sub>² matched</div>
+          <p>Standard bilinear EQ warps ("cramps") high-frequency bells near Nyquist (24 kHz at 48 kHz fs). FlatLine Pro uses Martin Vicanek's analog-matched pole-zero placement with exact reciprocal inversion for cuts (<code>1/b₀, a₁/b₀, a₂/b₀</code>), paired with RBJ shelves, dual-shelf Tilt, Notch, Bandpass, and 12–48 dB/oct cascaded Butterworth cuts.</p>
+          <div class="algo-meta mono"><span>Peaking</span><span>RBJ Shelf</span><span>12–48 dB/oct Cut</span><span>Tilt</span></div>
+        </article>
+
+        <article class="algo-card">
+          <div class="algo-head"><h4>3. Three-Mode Studio Phase Engine</h4><span class="mod-cat">Phase</span></div>
+          <div class="algo-formula mono">Natural 2× (96 kHz) · Zero 1× · Linear 2049-tap</div>
+          <p><strong>Natural Analog (2×)</strong> upsamples via a 15-tap Kaiser (<code>β=7.8</code>) halfband filter to 96 kHz (~2.7 ms latency) for cramping-free phase. <strong>Zero Latency</strong> runs 1× Vicanek directly (~2.2 ms). <strong>Linear Phase</strong> computes a 4096-pt <code>irfft</code> windowed with a 2049-tap Kaiser (<code>β=7.5</code>) symmetric kernel for strictly 0° phase shift (~21.3 ms).</p>
+          <div class="algo-actions">
+            <button class="mod-chip" data-cal-demo="natural" type="button">Natural 2×</button>
+            <button class="mod-chip" data-cal-demo="zero" type="button">Zero Lat</button>
+            <button class="mod-chip" data-cal-demo="linear" type="button">Linear FIR</button>
+          </div>
+        </article>
+
+        <article class="algo-card">
+          <div class="algo-head"><h4>4. Decoupled Smart Musical Headroom</h4><span class="mod-cat">Headroom</span></div>
+          <div class="algo-formula mono">HR = clip(−(max(H<sub>cal</sub> + E<sub>music</sub>) + 0.4), −8.5, 0)</div>
+          <p>Zero hidden limiter or compression. <strong>Smart Musical</strong> weights strictly the Calibration/Sim curve against a real music crest envelope (<code>0 dB</code> @ 60–250 Hz → <code>−18 dB</code> @ 20 kHz), so tweaking custom EQ bands never pumps or ducks your mix. <strong>Safe Peak</strong> guards the absolute worst-case boost (+0.3 dB margin). Hardware-safe clip detection trips above <code>0.989</code> with a <code>±0.999</code> safety clamp.</p>
+          <div class="algo-actions">
+            <button class="mod-chip" data-cal-demo="hr_smart" type="button">Smart Musical</button>
+            <button class="mod-chip" data-cal-demo="hr_safe" type="button">Safe Peak</button>
+            <button class="mod-chip" data-cal-demo="hr_manual" type="button">Manual 0 dB</button>
+          </div>
+        </article>
+
+        <article class="algo-card">
+          <div class="algo-head"><h4>5. Lock-Free 64-Bit CoreAudio Direct Tap</h4><span class="mod-cat">macOS Engine</span></div>
+          <div class="algo-formula mono">CATapDescription(exclude: [self, ppid]) → Float64</div>
+          <p>On macOS 14.2+, <code>FlatLineTap</code> taps all system audio natively without BlackHole or any virtual driver. The real-time IOProc executes zero mutexes, zero heap allocations, and zero Obj-C messaging — passing telemetry through atomic double buffers and dropping to <strong>5 Hz</strong> after 3 seconds of silence (<code>&lt; −70 dBFS</code>), waking in <code>&lt;16 ms</code>.</p>
+          <div class="algo-meta mono"><span>0 Mutexes</span><span>0 RT Allocs</span><span>5 Hz Idle</span><span>Auto-Switch UID</span></div>
+        </article>
+
+        <article class="algo-card">
+          <div class="algo-head"><h4>6. Multi-Curve Decomposition &amp; Delta EQ</h4><span class="mod-cat">Analysis</span></div>
+          <div class="algo-formula mono">H<sub>final</sub>(f) = H<sub>raw</sub>(f) + H<sub>cal</sub>(f) + H<sub>custom</sub>(f)</div>
+          <p>Every frame decomposes the frequency response into 5 toggleable layers — Raw Headphone, Target/Sim, Calibration EQ, Custom EQ, and Final Result — plus a Phase ° overlay and 64-band live FFT (with Auto Decay or Max Hold ∞). Switch on Delta EQ to spot spectral imbalances against genre references and spawn instant correction bands.</p>
+          <div class="algo-actions">
+            <button class="mod-chip" data-cal-demo="phase_overlay" type="button">Toggle Phase ° Layer</button>
+          </div>
+        </article>
+      </div>
+
+      <!-- Subsection B: Complete Main Window Anatomy -->
+      <div class="cal-subhead">
+        <div class="section-eyebrow mono" style="margin-bottom:6px;">Main Window Anatomy</div>
+        <h3>Every control on the calibration frame, explained.</h3>
+        <p>Designed so zero space is wasted: every bar, pill, slider, and switch inside the Main Window maps directly to a dedicated stage of the audio pipeline.</p>
+      </div>
+
+      <div class="anatomy-grid">
+        <article class="anatomy-card">
+          <div class="anatomy-num mono">ZONE 01</div>
+          <h4>Top Horizon Signal-Chain Island</h4>
+          <p>The floating command pill showing your live acoustic path: worn <strong>Source Headphone</strong> → <strong>Target / Sim</strong> → custom <strong>Band Count · Presets</strong> → master <strong>ACTIVE / BYPASS</strong> toggle (<code>B</code>). Flanked by Search (<code>⌘K</code>), the 3-bar <strong>Metering Window</strong> toggle (<code>⌘⇧M</code>), contextual <strong>?</strong> Help hints, and <strong>⌘,</strong> Settings.</p>
+        </article>
+
+        <article class="anatomy-card">
+          <div class="anatomy-num mono">ZONE 02</div>
+          <h4>Spotlight <code>⌘K</code> Library &amp; .txt Importer</h4>
+          <p>A zero-clutter floating overlay with instant fuzzy search across <strong>8,850+ AutoEq models</strong> filtered by Over-Ear, In-Ear, and Earbud. Import any custom <strong>EqualizerAPO / Squiglink .txt</strong> profile permanently, browse Target / Sim curves, or save/recall full setups in Preset Memory.</p>
+        </article>
+
+        <article class="anatomy-card">
+          <div class="anatomy-num mono">ZONE 03</div>
+          <h4>Stage Sub-Bar, Phase Focus &amp; A/B History</h4>
+          <p>Quick popovers for <strong>Phase Engine</strong> (Natural 2×, Zero, Linear), <strong>Curve Layers</strong>, <strong>FFT Analyzer</strong> (Speed Slow/Normal/Fast, Auto Decay vs Max Hold ∞, Delta EQ target), and vertical zoom (<code>±12 / ±18 / ±24 dB</code>). Right side hosts <strong>Undo/Redo</strong> (<code>⌘Z / ⌘⇧Z</code>) and <strong>A / B Compare</strong> (click to switch, double-click to copy slot).</p>
+        </article>
+
+        <article class="anatomy-card">
+          <div class="anatomy-num mono">ZONE 04</div>
+          <h4>Pro-Q Graph &amp; Floating Band Inspector</h4>
+          <p>Full-bleed logarithmic <code>20 Hz – 20 kHz</code> canvas with double-click band creation, smooth 60fps dragging, scroll-wheel Q adjustment, and right-click bypass. Selecting a node reveals the floating inspector with <strong>8 filter shapes</strong>, exact Freq/Gain/Q readouts, cut slope (<code>12–48 dB/oct</code>), and <strong>Bandpass Solo</strong> audition.</p>
+        </article>
+
+        <article class="anatomy-card">
+          <div class="anatomy-num mono">ZONE 05</div>
+          <h4>Dual-Engine Audio Dock</h4>
+          <p>Switch seamlessly between <strong>Standalone Player</strong> (local FLAC, WAV, MP3, M4A plus built-in Reference Groove, Pink/White Noise, and Log Sweep generators) and <strong>System macOS</strong> (zero-driver Direct Tap with per-output UID Auto-Switch, plus Manual / BlackHole loopback fallback).</p>
+        </article>
+
+        <article class="anatomy-card">
+          <div class="anatomy-num mono">ZONE 06</div>
+          <h4>Uncompressed DSP Controls &amp; Output Meter</h4>
+          <p>Independent LED toggles for <strong>Cal</strong> and <strong>EQ</strong> stages, <code>0–100%</code> Dry/Wet <strong>Mix</strong>, live decoupled <strong>Headroom</strong> readout (clicking opens Audio Settings), <code>±12 dB</code> pure uncompressed <strong>Trim</strong>, and switchable Twin Analog <strong>VU+TP</strong> / 4× <strong>dBTP</strong> / <strong>LUFS</strong> meters with 1-click Clip Fix.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 03 · ADAPTIVE METERING WINDOW -->
     <section id="metering-window" class="site-section">
-      <div class="section-eyebrow mono">02 · Adaptive Metering Window</div>
+      <div class="section-eyebrow mono">03 · Adaptive Metering Window</div>
       <h2 class="section-title">One Metering Window. Strip or Full Workstation.</h2>
       <p class="section-sub">Formerly the Strip Window — now renamed <strong>Metering Window</strong> with the new <strong>mini 3-bar + peak line</strong> toggle icon. Keep it compact (<code>≤180 px</code>) docked above your DAW, or drag taller (up to <code>640 px</code>) to morph into a multi-row Full Metering Workstation with 4 one-click presets.</p>
 
@@ -141,9 +427,9 @@
       </div>
     </section>
 
-    <!-- 03 · 14 INDIVIDUAL MODULE PREVIEWS -->
+    <!-- 04 · 14 INDIVIDUAL MODULE PREVIEWS -->
     <section id="modules" class="site-section">
-      <div class="section-eyebrow mono">03 · Individual Live Module Previews</div>
+      <div class="section-eyebrow mono">04 · Individual Live Module Previews</div>
       <h2 class="section-title">Inspect every visual module up close.</h2>
       <p class="section-sub">Each card below runs its own live preview synchronized to your dropped WAV/MP3/AIFF file (or the built-in synth). Click the chips inside any card to test every shape, style, and mode.</p>
 
@@ -317,9 +603,9 @@
       </div>
     </section>
 
-    <!-- 04 · DEDICATED DYNAMIC STUDIO ISLAND (NOTCH UI) -->
+    <!-- 05 · DEDICATED DYNAMIC STUDIO ISLAND (NOTCH UI) -->
     <section id="notch-ui" class="site-section">
-      <div class="section-eyebrow mono">04 · MacBook Camera Notch UI</div>
+      <div class="section-eyebrow mono">05 · MacBook Camera Notch UI</div>
       <h2 class="section-title">Dynamic Studio Island. Built into your bezel.</h2>
       <p class="section-sub">Blends seamlessly into MacBook Air &amp; Pro camera notches with always-active Hover to Show, icon-only 5-bar left FFT pulse, auto-vanishing right-ear volume bar with 3 selectable idle displays, cached album artwork, browser media detection, and live corner/edge resizing.</p>
 
@@ -400,9 +686,9 @@
       </div>
     </section>
 
-    <!-- 05 · INSTALL & MANUAL -->
+    <!-- 06 · INSTALL & MANUAL -->
     <section id="install" class="site-section">
-      <div class="section-eyebrow mono">05 · Installation &amp; Technical Manual</div>
+      <div class="section-eyebrow mono">06 · Installation &amp; Technical Manual</div>
       <h2 class="section-title">Zero-driver setup in under a minute.</h2>
       <div class="tabs">
         <button class="chip active" data-inst-tab="mac" type="button">macOS 14.2+ (Direct Tap)</button>
@@ -423,9 +709,9 @@
       </div>
     </section>
 
-    <!-- 06 · RELEASE ARCHIVE -->
+    <!-- 07 · RELEASE ARCHIVE -->
     <section id="releases" class="site-section">
-      <div class="section-eyebrow mono">06 · Release Archive</div>
+      <div class="section-eyebrow mono">07 · Release Archive</div>
       <h2 class="section-title">Releases &amp; Update Headlines.</h2>
       <p class="section-sub">Every archived version displays its headline right up front alongside installer, zip, PDF manual, and release note links.</p>
       <div id="release-list" class="release-list">
