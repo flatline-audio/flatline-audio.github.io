@@ -24,6 +24,7 @@
   };
 
   const RELEASE_HEADLINES = {
+    'v1.3.21': 'Full-Bleed Ghost Edge Controls, 4-Edge Zero-Lag Resizing & All-17-Module Proportion Polish',
     'v1.3.20': 'Bulletproof DSP Lifecycle, Live Stereo Correlation, Zero-Alloc 60/120Hz Metering & Proportional Bento Polish',
     'v1.3.19': 'Metering Window Overhaul, Individual Resizing, Crash Fixes & Instant Now Playing',
     'v1.3.18': '2D Bento Metering Grid, Crosshair Resizer, 4-Edge Magnetic Snapping, STATS Loudness Strip & Notch Space Fix',
