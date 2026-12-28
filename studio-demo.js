@@ -24,6 +24,7 @@
   };
 
   const RELEASE_HEADLINES = {
+    'v1.4.1': 'Efficiency Patch: Lazy SQLite OPRA Index, View-Scoped Telemetry & Native Occlusion Pause',
     'v1.4.0': 'OPRA Open Database, Zero-Norm RAW IN Metering, HD 5-Mode Goniometer & Free 2D Reorder',
     'v1.3.21': 'Full-Bleed Ghost Edge Controls, 4-Edge Zero-Lag Resizing & All-17-Module Proportion Polish',
     'v1.3.20': 'Bulletproof DSP Lifecycle, Live Stereo Correlation, Zero-Alloc 60/120Hz Metering & Proportional Bento Polish',

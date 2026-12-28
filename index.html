@@ -39,7 +39,7 @@
       </div>
       <div style="display:flex;align-items:center;gap:8px;">
         <a href="./DSP_Industrial_Manual.pdf" target="_blank" rel="noopener" class="btn btn-sm">Manual (PDF)</a>
-        <a id="nav-dl-btn" href="https://github.com/flatline-audio/flatline-reference/releases/download/v1.4.0/FlatLine-Pro-v1.4.0.pkg" class="btn btn-primary btn-sm">Download .pkg</a>
+        <a id="nav-dl-btn" href="https://github.com/flatline-audio/flatline-reference/releases/download/v1.4.1/FlatLine-Pro-v1.4.1.pkg" class="btn btn-primary btn-sm">Download .pkg</a>
       </div>
     </div>
     <div id="scroll-progress" aria-hidden="true"></div>
@@ -49,13 +49,13 @@
     <!-- 01 · HERO + GLOBAL AUDIO DROP -->
     <header id="overview" class="hero">
       <div class="hero-badge mono">
-        <span id="hero-version">v1.4.0 · OPRA Open Database, Zero-Norm RAW IN, HD 5-Mode Goniometer &amp; Free 2D Reorder · Free &amp; Open Source</span>
+        <span id="hero-version">v1.4.1 · Efficiency Patch: Lazy SQLite OPRA Index, View-Scoped Telemetry &amp; Native Occlusion Pause · Free &amp; Open Source</span>
       </div>
       <h1>Reference studio sound.<br />Live on every Mac output.</h1>
       <p class="hero-sub">Flatten 12,500+ open <strong>OPRA</strong> headphones with <strong>Vicanek analog-matched IIR</strong>, <strong>2× 96 kHz oversampling</strong>, and <strong>2049-tap Linear-Phase FIR</strong> in uncompressed 64-bit — toggle zero-norm <strong>RAW IN</strong> metering, explore the <strong>HD 5-Mode Goniometer</strong>, and audition your own tracks directly below.</p>
       <div class="hero-actions">
-        <a id="hero-pkg-btn" href="https://github.com/flatline-audio/flatline-reference/releases/download/v1.4.0/FlatLine-Pro-v1.4.0.pkg" class="btn btn-primary">Download macOS .pkg</a>
-        <a id="hero-zip-btn" href="https://github.com/flatline-audio/flatline-reference/releases/download/v1.4.0/FlatLine-Pro-v1.4.0.zip" class="btn">Standalone .zip</a>
+        <a id="hero-pkg-btn" href="https://github.com/flatline-audio/flatline-reference/releases/download/v1.4.1/FlatLine-Pro-v1.4.1.pkg" class="btn btn-primary">Download macOS .pkg</a>
+        <a id="hero-zip-btn" href="https://github.com/flatline-audio/flatline-reference/releases/download/v1.4.1/FlatLine-Pro-v1.4.1.zip" class="btn">Standalone .zip</a>
         <a href="./DSP_Industrial_Manual.pdf" target="_blank" rel="noopener" class="btn">DSP Manual (PDF)</a>
       </div>
 
@@ -696,12 +696,12 @@
         <button class="chip" data-inst-tab="apo" type="button">Windows / EqualizerAPO</button>
       </div>
       <div class="install-card" data-inst-pane="mac">
-        <p style="margin-top:0;"><strong>1.</strong> Download and install <code>FlatLine-Pro-v1.4.0.pkg</code>.</p>
+        <p style="margin-top:0;"><strong>1.</strong> Download and install <code>FlatLine-Pro-v1.4.1.pkg</code>.</p>
         <p><strong>2.</strong> Open <strong>FlatLine Pro</strong>, switch to <strong>System macOS → Direct Tap</strong>, select your headphones/DAC, and click <strong>Start DSP</strong>.</p>
         <p style="margin-bottom:0;"><strong>3.</strong> Grant <em>System Audio Recording</em> once when macOS prompts — optional <em>Accessibility</em> enables native Volume Pop-up replacement inside the Dynamic Studio Island.</p>
       </div>
       <div class="install-card hidden" data-inst-pane="manual">
-        <p style="margin-top:0;">Every release ships with an auto-updated, auto-archiving <strong>Industrial DSP Technical &amp; User Manual (PDF)</strong> covering all signal math, API endpoints, <code>localStorage</code> keys, and the complete release archive (<code>v1.0.0 → v1.4.0</code>).</p>
+        <p style="margin-top:0;">Every release ships with an auto-updated, auto-archiving <strong>Industrial DSP Technical &amp; User Manual (PDF)</strong> covering all signal math, API endpoints, <code>localStorage</code> keys, and the complete release archive (<code>v1.0.0 → v1.4.1</code>).</p>
         <a href="./DSP_Industrial_Manual.pdf" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Open DSP_Industrial_Manual.pdf →</a>
       </div>
       <div class="install-card hidden" data-inst-pane="apo">
@@ -715,6 +715,14 @@
       <h2 class="section-title">Releases &amp; Update Headlines.</h2>
       <p class="section-sub">Every archived version displays its headline right up front alongside installer, zip, PDF manual, and release note links.</p>
       <div id="release-list" class="release-list">
+        <div class="release-card">
+          <div><span class="release-tag mono">v1.4.1</span><strong>Efficiency Patch: Lazy SQLite OPRA Index (-86% RAM), View-Scoped Telemetry (-91% Idle Notch), Occlusion Pause &amp; ImageData Spectrogram</strong></div>
+          <div class="release-actions">
+            <a href="https://github.com/flatline-audio/flatline-reference/releases/download/v1.4.1/FlatLine-Pro-v1.4.1.pkg" class="btn btn-primary btn-sm">Download .pkg</a>
+            <a href="./DSP_Industrial_Manual.pdf" target="_blank" rel="noopener" class="btn btn-sm">Manual (PDF)</a>
+            <a href="https://github.com/flatline-audio/flatline-reference/releases/tag/v1.4.1" target="_blank" rel="noopener" class="btn btn-sm">Notes</a>
+          </div>
+        </div>
         <div class="release-card">
           <div><span class="release-tag mono">v1.4.0</span><strong>OPRA Open Database (12,594 Profiles), Zero-Norm RAW IN Metering, HD 5-Mode Goniometer &amp; Free 2D Reorder</strong></div>
           <div class="release-actions">
