@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FlatLine Pro — Studio Headphone Calibration, Adaptive Metering &amp; Parametric EQ</title>
-  <meta name="description" content="Flatten any headphone or IEM with 8,850+ AutoEq profiles, Adaptive Metering Window (17 live modules), MacBook Camera Notch Dynamic Studio Island, and 64-bit uncompressed macOS Direct Tap DSP." />
+  <meta name="description" content="Flatten any headphone or IEM with 12,500+ OPRA (CC BY-SA 4.0) profiles, zero-norm RAW IN metering, HD 5-Mode Goniometer, MacBook Camera Notch Dynamic Studio Island, and 64-bit uncompressed macOS Direct Tap DSP." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://flatline-audio.github.io/" />
   <meta property="og:title" content="FlatLine Pro — Studio Headphone Calibration &amp; Adaptive Metering" />
-  <meta property="og:description" content="8,850+ AutoEq profiles, 64-bit CoreAudio Direct Tap, Adaptive Metering Window, and live browser audio drop testing." />
+  <meta property="og:description" content="12,500+ OPRA profiles, zero-norm RAW IN metering, HD 5-Mode Goniometer, 64-bit CoreAudio Direct Tap, and live browser audio drop testing." />
   <meta property="og:image" content="https://flatline-audio.github.io/icon-stealth.png" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="FlatLine Pro — Studio Headphone Calibration &amp; Parametric EQ" />
@@ -39,7 +39,7 @@
       </div>
       <div style="display:flex;align-items:center;gap:8px;">
         <a href="./DSP_Industrial_Manual.pdf" target="_blank" rel="noopener" class="btn btn-sm">Manual (PDF)</a>
-        <a id="nav-dl-btn" href="https://github.com/flatline-audio/flatline-reference/releases/download/v1.3.21/FlatLine-Pro-v1.3.21.pkg" class="btn btn-primary btn-sm">Download .pkg</a>
+        <a id="nav-dl-btn" href="https://github.com/flatline-audio/flatline-reference/releases/download/v1.4.0/FlatLine-Pro-v1.4.0.pkg" class="btn btn-primary btn-sm">Download .pkg</a>
       </div>
     </div>
     <div id="scroll-progress" aria-hidden="true"></div>
@@ -49,13 +49,13 @@
     <!-- 01 · HERO + GLOBAL AUDIO DROP -->
     <header id="overview" class="hero">
       <div class="hero-badge mono">
-        <span id="hero-version">v1.3.21 · Full-Bleed Ghost Edge, 4-Edge Resize &amp; 17-Module Polish · Free &amp; Open Source</span>
+        <span id="hero-version">v1.4.0 · OPRA Open Database, Zero-Norm RAW IN, HD 5-Mode Goniometer &amp; Free 2D Reorder · Free &amp; Open Source</span>
       </div>
       <h1>Reference studio sound.<br />Live on every Mac output.</h1>
-      <p class="hero-sub">Flatten 8,850+ headphones with <strong>Vicanek analog-matched IIR</strong>, <strong>2× 96 kHz oversampling</strong>, and <strong>2049-tap Linear-Phase FIR</strong> in uncompressed 64-bit — switch speaker voicings in one click, morph your <strong>Metering Window</strong>, and audition your own tracks directly below.</p>
+      <p class="hero-sub">Flatten 12,500+ open <strong>OPRA</strong> headphones with <strong>Vicanek analog-matched IIR</strong>, <strong>2× 96 kHz oversampling</strong>, and <strong>2049-tap Linear-Phase FIR</strong> in uncompressed 64-bit — toggle zero-norm <strong>RAW IN</strong> metering, explore the <strong>HD 5-Mode Goniometer</strong>, and audition your own tracks directly below.</p>
       <div class="hero-actions">
-        <a id="hero-pkg-btn" href="https://github.com/flatline-audio/flatline-reference/releases/download/v1.3.21/FlatLine-Pro-v1.3.21.pkg" class="btn btn-primary">Download macOS .pkg</a>
-        <a id="hero-zip-btn" href="https://github.com/flatline-audio/flatline-reference/releases/download/v1.3.21/FlatLine-Pro-v1.3.21.zip" class="btn">Standalone .zip</a>
+        <a id="hero-pkg-btn" href="https://github.com/flatline-audio/flatline-reference/releases/download/v1.4.0/FlatLine-Pro-v1.4.0.pkg" class="btn btn-primary">Download macOS .pkg</a>
+        <a id="hero-zip-btn" href="https://github.com/flatline-audio/flatline-reference/releases/download/v1.4.0/FlatLine-Pro-v1.4.0.zip" class="btn">Standalone .zip</a>
         <a href="./DSP_Industrial_Manual.pdf" target="_blank" rel="noopener" class="btn">DSP Manual (PDF)</a>
       </div>
 
@@ -80,7 +80,7 @@
 
       <div class="hero-stats">
         <div class="hero-stat"><div class="hero-stat-val mono">64-bit</div><div class="hero-stat-lbl">Vicanek IIR · 2× 96k · 2049-tap FIR</div></div>
-        <div class="hero-stat"><div class="hero-stat-val mono">8,850+</div><div class="hero-stat-lbl">AutoEq &amp; Custom .txt Profiles</div></div>
+        <div class="hero-stat"><div class="hero-stat-val mono">12,500+</div><div class="hero-stat-lbl">OPRA (CC BY-SA 4.0) &amp; .txt Profiles</div></div>
         <div class="hero-stat"><div class="hero-stat-val mono">17</div><div class="hero-stat-lbl">Adaptive Metering Modules</div></div>
         <div class="hero-stat"><div class="hero-stat-val mono">5 Hz</div><div class="hero-stat-lbl">Lock-Free Silence Throttle</div></div>
       </div>
@@ -90,7 +90,7 @@
     <section id="calibration-studio" class="site-section">
       <div class="section-eyebrow mono">02 · Main Window — Calibration Studio</div>
       <h2 class="section-title">Calibrate first. Every headphone, flattened in 64-bit.</h2>
-      <p class="section-sub">The acoustic heart of <strong>FlatLine Pro</strong> is the Main Window. Before audio ever reaches a meter, it passes through inverse <strong>AutoEq flattening</strong>, optional <strong>cross-headphone simulation</strong>, cramping-free <strong>Martin Vicanek biquads</strong> (or a <strong>2049-tap Linear-Phase FIR</strong>), unlimited <strong>Pro-Q sculpting</strong>, and <strong>decoupled uncompressed headroom</strong> — all running live on your dropped audio file right here.</p>
+      <p class="section-sub">The acoustic heart of <strong>FlatLine Pro</strong> is the Main Window. Before audio ever reaches a meter, it passes through inverse <strong>OPRA flattening</strong>, optional <strong>cross-headphone simulation</strong>, cramping-free <strong>Martin Vicanek biquads</strong> (or a <strong>2049-tap Linear-Phase FIR</strong>), unlimited <strong>Pro-Q sculpting</strong>, and <strong>decoupled uncompressed headroom</strong> — all running live on your dropped audio file right here.</p>
 
       <!-- Interactive Main Window Replica -->
       <div class="cal-studio-frame" id="cal-studio-frame">
@@ -270,9 +270,9 @@
 
       <div class="algo-grid">
         <article class="algo-card">
-          <div class="algo-head"><h4>1. AutoEq Inverse Flattening &amp; Cross-Sim</h4><span class="mod-cat">Calibration</span></div>
+          <div class="algo-head"><h4>1. OPRA Inverse Flattening &amp; Cross-Sim</h4><span class="mod-cat">Calibration</span></div>
           <div class="algo-formula mono">H<sub>cal</sub>(f) = Mix · (H<sub>source_eq</sub>(f) − H<sub>sim_eq</sub>(f))</div>
-          <p>Loads exact measured correction filters for 8,850+ headphones and IEMs (plus custom EqualizerAPO / Squiglink <code>.txt</code> imports), scales every band's gain smoothly by Dry/Wet <code>Mix</code>, and optionally subtracts a target headphone's inverse EQ to emulate its true tonal signature on your own pair.</p>
+          <p>Loads 12,500+ offline parametric EQ profiles from <a href="https://github.com/opra-project/OPRA" target="_blank" rel="noopener" style="color:#7dd3fc;">OPRA</a> (CC BY-SA 4.0 — plus custom EqualizerAPO / Squiglink <code>.txt</code> imports), scales every band's gain smoothly by Dry/Wet <code>Mix</code>, and optionally subtracts a target headphone's inverse EQ to emulate its true tonal signature on your own pair.</p>
           <div class="algo-actions">
             <button class="mod-chip" data-cal-demo="lcd2" type="button">Try Cross-Sim (LCD-2)</button>
             <button class="mod-chip" data-cal-demo="animate" type="button">Watch 0→100% Flatten</button>
@@ -342,7 +342,7 @@
         <article class="anatomy-card">
           <div class="anatomy-num mono">ZONE 02</div>
           <h4>Spotlight <code>⌘K</code> Library &amp; .txt Importer</h4>
-          <p>A zero-clutter floating overlay with instant fuzzy search across <strong>8,850+ AutoEq models</strong> filtered by Over-Ear, In-Ear, and Earbud. Import any custom <strong>EqualizerAPO / Squiglink .txt</strong> profile permanently, browse Target / Sim curves, or save/recall full setups in Preset Memory.</p>
+          <p>A zero-clutter floating overlay with instant fuzzy search across <strong>12,500+ OPRA models</strong> (CC BY-SA 4.0) filtered by Over-Ear, In-Ear, and Earbud. Import any custom <strong>EqualizerAPO / Squiglink .txt</strong> profile permanently, browse Target / Sim curves, or save/recall full setups in Preset Memory.</p>
         </article>
 
         <article class="anatomy-card">
@@ -696,12 +696,12 @@
         <button class="chip" data-inst-tab="apo" type="button">Windows / EqualizerAPO</button>
       </div>
       <div class="install-card" data-inst-pane="mac">
-        <p style="margin-top:0;"><strong>1.</strong> Download and install <code>FlatLine-Pro-v1.3.21.pkg</code>.</p>
+        <p style="margin-top:0;"><strong>1.</strong> Download and install <code>FlatLine-Pro-v1.4.0.pkg</code>.</p>
         <p><strong>2.</strong> Open <strong>FlatLine Pro</strong>, switch to <strong>System macOS → Direct Tap</strong>, select your headphones/DAC, and click <strong>Start DSP</strong>.</p>
         <p style="margin-bottom:0;"><strong>3.</strong> Grant <em>System Audio Recording</em> once when macOS prompts — optional <em>Accessibility</em> enables native Volume Pop-up replacement inside the Dynamic Studio Island.</p>
       </div>
       <div class="install-card hidden" data-inst-pane="manual">
-        <p style="margin-top:0;">Every release ships with an auto-updated, auto-archiving <strong>Industrial DSP Technical &amp; User Manual (PDF)</strong> covering all signal math, API endpoints, <code>localStorage</code> keys, and the complete release archive (<code>v1.0.0 → v1.3.21</code>).</p>
+        <p style="margin-top:0;">Every release ships with an auto-updated, auto-archiving <strong>Industrial DSP Technical &amp; User Manual (PDF)</strong> covering all signal math, API endpoints, <code>localStorage</code> keys, and the complete release archive (<code>v1.0.0 → v1.4.0</code>).</p>
         <a href="./DSP_Industrial_Manual.pdf" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Open DSP_Industrial_Manual.pdf →</a>
       </div>
       <div class="install-card hidden" data-inst-pane="apo">
@@ -715,6 +715,14 @@
       <h2 class="section-title">Releases &amp; Update Headlines.</h2>
       <p class="section-sub">Every archived version displays its headline right up front alongside installer, zip, PDF manual, and release note links.</p>
       <div id="release-list" class="release-list">
+        <div class="release-card">
+          <div><span class="release-tag mono">v1.4.0</span><strong>OPRA Open Database (12,594 Profiles), Zero-Norm RAW IN Metering, HD 5-Mode Goniometer &amp; Free 2D Reorder</strong></div>
+          <div class="release-actions">
+            <a href="https://github.com/flatline-audio/flatline-reference/releases/download/v1.4.0/FlatLine-Pro-v1.4.0.pkg" class="btn btn-primary btn-sm">Download .pkg</a>
+            <a href="./DSP_Industrial_Manual.pdf" target="_blank" rel="noopener" class="btn btn-sm">Manual (PDF)</a>
+            <a href="https://github.com/flatline-audio/flatline-reference/releases/tag/v1.4.0" target="_blank" rel="noopener" class="btn btn-sm">Notes</a>
+          </div>
+        </div>
         <div class="release-card">
           <div><span class="release-tag mono">v1.3.21</span><strong>Full-Bleed Ghost Edge Controls, 4-Edge Zero-Lag Resizing &amp; All-17-Module Proportion Polish</strong></div>
           <div class="release-actions">
