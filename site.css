@@ -169,57 +169,152 @@ body[data-section="notch-ui"] #ambient-aura {
 }
 .btn-accent:hover { background: rgba(56, 189, 248, 0.24); }
 
-/* Founder's Support & Apple Notarization Goal */
-.support-banner {
-  margin-top: 18px;
-  padding: 16px 20px;
-  border-radius: var(--radius-md);
-  background: linear-gradient(135deg, rgba(56, 189, 248, 0.08), rgba(16, 185, 129, 0.05));
-  border: 1px solid rgba(56, 189, 248, 0.28);
+/* Studio Founder's Pass Card (Prototype A) */
+.founder-card {
+  max-width: 960px;
+  margin: 0 auto 14px;
+  padding: 1px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.55), rgba(255, 255, 255, 0.10) 45%, rgba(52, 211, 153, 0.45));
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.45), 0 0 36px rgba(56, 189, 248, 0.08);
+  text-align: left;
+}
+.founder-card-inner {
+  border-radius: calc(var(--radius-lg) - 1px);
+  background: linear-gradient(155deg, rgba(16, 23, 35, 0.96), rgba(9, 13, 21, 0.98));
+  padding: 20px 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(230px, 0.85fr);
+  gap: 22px;
+  align-items: center;
+}
+.founder-badge-row {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
+  align-items: center;
   gap: 10px;
+  margin-bottom: 10px;
 }
-.support-banner-top {
-  display: flex;
-  flex-wrap: wrap;
+.founder-pill {
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px 14px;
-}
-.support-banner-title {
-  font-size: 13.5px;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(52, 211, 153, 0.12);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  color: #6ee7b7;
+  font-size: 12px;
   font-weight: 700;
-  color: var(--text);
 }
-.support-banner-metric {
-  font-size: 12.5px;
-  font-weight: 700;
-  color: #7dd3fc;
-}
-.support-banner-copy {
-  margin: 0;
-  font-size: 12.5px;
-  line-height: 1.5;
-  color: var(--secondary);
-}
-.support-progress-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-}
-.support-progress-track {
-  flex: 1 1 220px;
+.founder-pulse {
+  width: 7px;
   height: 7px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
-  overflow: hidden;
+  background: #34d399;
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.8);
+  animation: founderBlink 1.8s ease-in-out infinite;
 }
-.support-progress-fill {
-  height: 100%;
-  border-radius: 999px;
-  background: linear-gradient(90deg, #38bdf8, #34d399);
+@keyframes founderBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.founder-goal-tag {
+  font-size: 12px;
+  color: var(--secondary);
+}
+.founder-title {
+  margin: 0 0 11px;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: #f8fafc;
+}
+.founder-perks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+  font-size: 12.5px;
+  color: #cbd5e1;
+}
+.founder-perks li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.founder-perks svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  color: #34d399;
+}
+.founder-perks code {
+  font-size: 12px;
+  color: #7dd3fc;
+}
+.founder-cta-col {
+  border-left: 1px solid rgba(255, 255, 255, 0.09);
+  padding-left: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: center;
+  gap: 10px;
+}
+.founder-price {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #f8fafc;
+  line-height: 1;
+}
+.founder-price span {
+  font-size: 13px;
+  font-weight: 500;
+  color: #94a3b8;
+}
+.founder-sub {
+  font-size: 12px;
+  color: #94a3b8;
+  margin-top: 5px;
+}
+.btn-founder-glow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 11px 16px;
+  border-radius: 11px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #06121c;
+  background: linear-gradient(135deg, #7dd3fc 0%, #38bdf8 55%, #34d399 100%);
+  box-shadow: 0 8px 24px rgba(56, 189, 248, 0.28);
+  text-decoration: none;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+.btn-founder-glow:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px rgba(56, 189, 248, 0.42);
+}
+.founder-note {
+  font-size: 12px;
+  color: #64748b;
+}
+@media (max-width: 720px) {
+  .founder-card-inner {
+    grid-template-columns: 1fr;
+    padding: 18px;
+  }
+  .founder-cta-col {
+    border-left: none;
+    padding-left: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 16px;
+  }
 }
 
 .chip {
