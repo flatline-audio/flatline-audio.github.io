@@ -172,7 +172,7 @@ body[data-section="notch-ui"] #ambient-aura {
 /* Studio Founder's Pass Card (Prototype A) */
 .founder-card {
   max-width: 960px;
-  margin: 0 auto 14px;
+  margin: 0 auto 16px;
   padding: 1px;
   border-radius: var(--radius-lg);
   background: linear-gradient(135deg, rgba(56, 189, 248, 0.55), rgba(255, 255, 255, 0.10) 45%, rgba(52, 211, 153, 0.45));
@@ -182,10 +182,10 @@ body[data-section="notch-ui"] #ambient-aura {
 .founder-card-inner {
   border-radius: calc(var(--radius-lg) - 1px);
   background: linear-gradient(155deg, rgba(16, 23, 35, 0.96), rgba(9, 13, 21, 0.98));
-  padding: 20px 24px;
+  padding: 18px 22px;
   display: grid;
-  grid-template-columns: minmax(0, 1.6fr) minmax(230px, 0.85fr);
-  gap: 22px;
+  grid-template-columns: minmax(0, 1.7fr) minmax(210px, 240px);
+  gap: 20px;
   align-items: center;
 }
 .founder-badge-row {
@@ -193,7 +193,7 @@ body[data-section="notch-ui"] #ambient-aura {
   flex-wrap: wrap;
   align-items: center;
   gap: 10px;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 .founder-pill {
   display: inline-flex;
@@ -224,8 +224,8 @@ body[data-section="notch-ui"] #ambient-aura {
   color: var(--secondary);
 }
 .founder-title {
-  margin: 0 0 11px;
-  font-size: 19px;
+  margin: 0 0 8px;
+  font-size: 17px;
   font-weight: 800;
   letter-spacing: -0.02em;
   line-height: 1.2;
@@ -236,7 +236,7 @@ body[data-section="notch-ui"] #ambient-aura {
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 6px;
+  gap: 5px;
   font-size: 12.5px;
   color: #cbd5e1;
 }
@@ -257,15 +257,15 @@ body[data-section="notch-ui"] #ambient-aura {
 }
 .founder-cta-col {
   border-left: 1px solid rgba(255, 255, 255, 0.09);
-  padding-left: 22px;
+  padding-left: 20px;
   display: flex;
   flex-direction: column;
   align-items: stretch;
   text-align: center;
-  gap: 10px;
+  gap: 8px;
 }
 .founder-price {
-  font-size: 28px;
+  font-size: 24px;
   font-weight: 800;
   letter-spacing: -0.03em;
   color: #f8fafc;
@@ -286,9 +286,9 @@ body[data-section="notch-ui"] #ambient-aura {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  padding: 11px 16px;
+  padding: 10px 14px;
   border-radius: 11px;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 700;
   color: #06121c;
   background: linear-gradient(135deg, #7dd3fc 0%, #38bdf8 55%, #34d399 100%);
