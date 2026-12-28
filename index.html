@@ -38,6 +38,7 @@
         <a href="#releases">Releases</a>
       </div>
       <div style="display:flex;align-items:center;gap:8px;">
+        <a href="https://buy.polar.sh/polar_cl_4mQod1KoljA7IWpPaBoEGwLLsGI9L3WyqaLDS0Z58ce" target="_blank" rel="noopener" class="btn btn-accent btn-sm">Support</a>
         <a href="./DSP_Industrial_Manual.pdf" target="_blank" rel="noopener" class="btn btn-sm">Manual (PDF)</a>
         <a id="nav-dl-btn" href="https://github.com/flatline-audio/flatline-reference/releases/download/v1.4.1/FlatLine-Pro-v1.4.1.pkg" class="btn btn-primary btn-sm">Download .pkg</a>
       </div>
@@ -55,9 +56,24 @@
       <p class="hero-sub">Flatten 12,500+ open <strong>OPRA</strong> headphones with <strong>Vicanek analog-matched IIR</strong>, <strong>2× 96 kHz oversampling</strong>, and <strong>2049-tap Linear-Phase FIR</strong> in uncompressed 64-bit — toggle zero-norm <strong>RAW IN</strong> metering, explore the <strong>HD 5-Mode Goniometer</strong>, and audition your own tracks directly below.</p>
       <div class="hero-actions">
         <a id="hero-pkg-btn" href="https://github.com/flatline-audio/flatline-reference/releases/download/v1.4.1/FlatLine-Pro-v1.4.1.pkg" class="btn btn-primary">Download macOS .pkg</a>
+        <a href="https://buy.polar.sh/polar_cl_4mQod1KoljA7IWpPaBoEGwLLsGI9L3WyqaLDS0Z58ce" target="_blank" rel="noopener" class="btn btn-accent">Founder's Support ($0+ · $12 suggested)</a>
         <a id="hero-zip-btn" href="https://github.com/flatline-audio/flatline-reference/releases/download/v1.4.1/FlatLine-Pro-v1.4.1.zip" class="btn">Standalone .zip</a>
         <a href="./DSP_Industrial_Manual.pdf" target="_blank" rel="noopener" class="btn">DSP Manual (PDF)</a>
       </div>
+
+      <aside class="support-banner" aria-label="Apple Developer Notarization Goal">
+        <div class="support-banner-top">
+          <span class="support-banner-title">Apple Developer Notarization Goal</span>
+          <span class="support-banner-metric mono">$0 / $99</span>
+        </div>
+        <p class="support-banner-copy">FlatLine Pro is free to download. 100% of the first $99 in Founder's Support funds official Apple Notarization for one-click macOS installs. Early supporters keep their Polar receipt for a free Lifetime Pro upgrade.</p>
+        <div class="support-progress-row">
+          <div class="support-progress-track" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="99" aria-label="Notarization funding progress">
+            <div class="support-progress-fill" style="width: 0%;"></div>
+          </div>
+          <a href="https://buy.polar.sh/polar_cl_4mQod1KoljA7IWpPaBoEGwLLsGI9L3WyqaLDS0Z58ce" target="_blank" rel="noopener" class="btn btn-accent btn-sm">Back on Polar.sh →</a>
+        </div>
+      </aside>
 
       <div id="dropzone-hero" class="dropzone-hero">
         <div class="drop-left">
@@ -90,7 +106,7 @@
     <section id="calibration-studio" class="site-section">
       <div class="section-eyebrow mono">02 · Main Window — Calibration Studio</div>
       <h2 class="section-title">Calibrate first. Every headphone, flattened in 64-bit.</h2>
-      <p class="section-sub">The acoustic heart of <strong>FlatLine Pro</strong> is the Main Window. Before audio ever reaches a meter, it passes through inverse <strong>OPRA flattening</strong>, optional <strong>cross-headphone simulation</strong>, cramping-free <strong>Martin Vicanek biquads</strong> (or a <strong>2049-tap Linear-Phase FIR</strong>), unlimited <strong>Pro-Q sculpting</strong>, and <strong>decoupled uncompressed headroom</strong> — all running live on your dropped audio file right here.</p>
+      <p class="section-sub">The acoustic heart of <strong>FlatLine Pro</strong> is the Main Window. Before audio ever reaches a meter, it passes through inverse <strong>OPRA flattening</strong>, optional <strong>cross-headphone simulation</strong>, cramping-free <strong>Martin Vicanek biquads</strong> (or a <strong>2049-tap Linear-Phase FIR</strong>), unlimited <strong>Parametric EQ sculpting</strong>, and <strong>decoupled uncompressed headroom</strong> — all running live on your dropped audio file right here.</p>
 
       <!-- Interactive Main Window Replica -->
       <div class="cal-studio-frame" id="cal-studio-frame">
@@ -164,7 +180,7 @@
           </div>
         </div>
 
-        <!-- Interactive Pro-Q Calibration Graph -->
+        <!-- Interactive Parametric EQ Calibration Graph -->
         <div class="cal-graph-wrap">
           <canvas id="cal-main-canvas"></canvas>
 
@@ -272,7 +288,7 @@
         <article class="algo-card">
           <div class="algo-head"><h4>1. OPRA Inverse Flattening &amp; Cross-Sim</h4><span class="mod-cat">Calibration</span></div>
           <div class="algo-formula mono">H<sub>cal</sub>(f) = Mix · (H<sub>source_eq</sub>(f) − H<sub>sim_eq</sub>(f))</div>
-          <p>Loads 12,500+ offline parametric EQ profiles from <a href="https://github.com/opra-project/OPRA" target="_blank" rel="noopener" style="color:#7dd3fc;">OPRA</a> (CC BY-SA 4.0 — plus custom EqualizerAPO / Squiglink <code>.txt</code> imports), scales every band's gain smoothly by Dry/Wet <code>Mix</code>, and optionally subtracts a target headphone's inverse EQ to emulate its true tonal signature on your own pair.</p>
+          <p>Loads 12,500+ offline parametric EQ profiles from <a href="https://github.com/opra-project/OPRA" target="_blank" rel="noopener" style="color:#7dd3fc;">OPRA</a> (CC BY-SA 4.0 — plus custom Parametric EQ <code>.txt</code> imports), scales every band's gain smoothly by Dry/Wet <code>Mix</code>, and optionally subtracts a target headphone's inverse EQ to emulate its true tonal signature on your own pair.</p>
           <div class="algo-actions">
             <button class="mod-chip" data-cal-demo="lcd2" type="button">Try Cross-Sim (LCD-2)</button>
             <button class="mod-chip" data-cal-demo="animate" type="button">Watch 0→100% Flatten</button>
@@ -311,7 +327,7 @@
         <article class="algo-card">
           <div class="algo-head"><h4>5. Lock-Free 64-Bit CoreAudio Direct Tap</h4><span class="mod-cat">macOS Engine</span></div>
           <div class="algo-formula mono">CATapDescription(exclude: [self, ppid]) → Float64</div>
-          <p>On macOS 14.2+, <code>FlatLineTap</code> taps all system audio natively without BlackHole or any virtual driver. The real-time IOProc executes zero mutexes, zero heap allocations, and zero Obj-C messaging — passing telemetry through atomic double buffers and dropping to <strong>5 Hz</strong> after 3 seconds of silence (<code>&lt; −70 dBFS</code>), waking in <code>&lt;16 ms</code>.</p>
+          <p>On macOS 14.2+, <code>FlatLineTap</code> taps all system audio natively without any virtual audio driver. The real-time IOProc executes zero mutexes, zero heap allocations, and zero Obj-C messaging — passing telemetry through atomic double buffers and dropping to <strong>5 Hz</strong> after 3 seconds of silence (<code>&lt; −70 dBFS</code>), waking in <code>&lt;16 ms</code>.</p>
           <div class="algo-meta mono"><span>0 Mutexes</span><span>0 RT Allocs</span><span>5 Hz Idle</span><span>Auto-Switch UID</span></div>
         </article>
 
@@ -342,7 +358,7 @@
         <article class="anatomy-card">
           <div class="anatomy-num mono">ZONE 02</div>
           <h4>Spotlight <code>⌘K</code> Library &amp; .txt Importer</h4>
-          <p>A zero-clutter floating overlay with instant fuzzy search across <strong>12,500+ OPRA models</strong> (CC BY-SA 4.0) filtered by Over-Ear, In-Ear, and Earbud. Import any custom <strong>EqualizerAPO / Squiglink .txt</strong> profile permanently, browse Target / Sim curves, or save/recall full setups in Preset Memory.</p>
+          <p>A zero-clutter floating overlay with instant fuzzy search across <strong>12,500+ OPRA models</strong> (CC BY-SA 4.0) filtered by Over-Ear, In-Ear, and Earbud. Import any custom <strong>Parametric EQ .txt</strong> profile permanently, browse Target / Sim curves, or save/recall full setups in Preset Memory.</p>
         </article>
 
         <article class="anatomy-card">
@@ -353,14 +369,14 @@
 
         <article class="anatomy-card">
           <div class="anatomy-num mono">ZONE 04</div>
-          <h4>Pro-Q Graph &amp; Floating Band Inspector</h4>
+          <h4>Parametric EQ Graph &amp; Floating Band Inspector</h4>
           <p>Full-bleed logarithmic <code>20 Hz – 20 kHz</code> canvas with double-click band creation, smooth 60fps dragging, scroll-wheel Q adjustment, and right-click bypass. Selecting a node reveals the floating inspector with <strong>8 filter shapes</strong>, exact Freq/Gain/Q readouts, cut slope (<code>12–48 dB/oct</code>), and <strong>Bandpass Solo</strong> audition.</p>
         </article>
 
         <article class="anatomy-card">
           <div class="anatomy-num mono">ZONE 05</div>
           <h4>Dual-Engine Audio Dock</h4>
-          <p>Switch seamlessly between <strong>Standalone Player</strong> (local FLAC, WAV, MP3, M4A plus built-in Reference Groove, Pink/White Noise, and Log Sweep generators) and <strong>System macOS</strong> (zero-driver Direct Tap with per-output UID Auto-Switch, plus Manual / BlackHole loopback fallback).</p>
+          <p>Switch seamlessly between <strong>Standalone Player</strong> (local FLAC, WAV, MP3, M4A plus built-in Reference Groove, Pink/White Noise, and Log Sweep generators) and <strong>System macOS</strong> (zero-driver Direct Tap with per-output UID Auto-Switch, plus Manual Loopback fallback).</p>
         </article>
 
         <article class="anatomy-card">
@@ -693,10 +709,10 @@
       <div class="tabs">
         <button class="chip active" data-inst-tab="mac" type="button">macOS 14.2+ (Direct Tap)</button>
         <button class="chip" data-inst-tab="manual" type="button">Industrial DSP Manual (PDF)</button>
-        <button class="chip" data-inst-tab="apo" type="button">Windows / EqualizerAPO</button>
+        <button class="chip" data-inst-tab="apo" type="button">Windows / Parametric EQ Export</button>
       </div>
       <div class="install-card" data-inst-pane="mac">
-        <p style="margin-top:0;"><strong>1.</strong> Download and install <code>FlatLine-Pro-v1.4.1.pkg</code>.</p>
+        <p style="margin-top:0;"><strong>1.</strong> Download and install <code>FlatLine-Pro-v1.4.1.pkg</code> <em>(Right-Click → Open on first launch while we fund Apple Notarization)</em>.</p>
         <p><strong>2.</strong> Open <strong>FlatLine Pro</strong>, switch to <strong>System macOS → Direct Tap</strong>, select your headphones/DAC, and click <strong>Start DSP</strong>.</p>
         <p style="margin-bottom:0;"><strong>3.</strong> Grant <em>System Audio Recording</em> once when macOS prompts — optional <em>Accessibility</em> enables native Volume Pop-up replacement inside the Dynamic Studio Island.</p>
       </div>
@@ -705,7 +721,7 @@
         <a href="./DSP_Industrial_Manual.pdf" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Open DSP_Industrial_Manual.pdf →</a>
       </div>
       <div class="install-card hidden" data-inst-pane="apo">
-        <p style="margin-top:0;">Native Windows 10/11 desktop support (WebView2 + WASAPI) is on the <strong>v2.0</strong> roadmap. Until then, calibrate and shape your EQ in FlatLine Pro and click <strong>Export .txt</strong> for instant EqualizerAPO / Peace GUI import.</p>
+        <p style="margin-top:0;">Native Windows 10/11 desktop support (WebView2 + WASAPI) is on the <strong>v2.0</strong> roadmap. Until then, calibrate and shape your EQ in FlatLine Pro and click <strong>Export .txt</strong> for instant system-wide Parametric EQ import.</p>
       </div>
     </section>
 
@@ -793,6 +809,7 @@
     <footer>
       <span>FlatLine Audio · FlatLine Pro</span>
       <span>
+        <a href="https://buy.polar.sh/polar_cl_4mQod1KoljA7IWpPaBoEGwLLsGI9L3WyqaLDS0Z58ce" target="_blank" rel="noopener">Founder's Support</a> ·
         <a href="./DSP_Industrial_Manual.pdf" target="_blank" rel="noopener">DSP Manual (PDF)</a> ·
         <a href="https://github.com/flatline-audio/flatline-reference" target="_blank" rel="noopener">GitHub Repository</a> ·
         <a href="https://github.com/flatline-audio/flatline-reference/releases" target="_blank" rel="noopener">All Releases</a>

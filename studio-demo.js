@@ -55,7 +55,7 @@
   };
 
   // =========================================================================
-  // Authentic Headphone AutoEq Profiles & Exact Vicanek/RBJ DSP Engine
+  // Authentic Headphone OPRA Profiles & Exact Vicanek/RBJ DSP Engine
   // =========================================================================
   const CAL_PLOT_N = 256;
   const CAL_FREQS = new Float64Array(CAL_PLOT_N);

@@ -169,6 +169,59 @@ body[data-section="notch-ui"] #ambient-aura {
 }
 .btn-accent:hover { background: rgba(56, 189, 248, 0.24); }
 
+/* Founder's Support & Apple Notarization Goal */
+.support-banner {
+  margin-top: 18px;
+  padding: 16px 20px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.08), rgba(16, 185, 129, 0.05));
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.support-banner-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+}
+.support-banner-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text);
+}
+.support-banner-metric {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #7dd3fc;
+}
+.support-banner-copy {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--secondary);
+}
+.support-progress-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.support-progress-track {
+  flex: 1 1 220px;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+.support-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #38bdf8, #34d399);
+}
+
 .chip {
   padding: 4px 10px;
   border-radius: 999px;
